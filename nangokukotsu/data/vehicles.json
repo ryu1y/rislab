@@ -2089,12 +2089,6 @@
     "fleetNo": "市営",
     "image": "img/bus/city_kv234.png"
   },"": {
-    "plateNo": "2660",
-    "model": "2DG-HX9JLCE",
-    "office":"",
-    "fleetNo": "市営",
-    "image": "img/bus/city_poncho.png"
-  },"": {
     "plateNo": "1564",
     "model": "SKG-HX9JLBE",
     "office":"",
@@ -2370,7 +2364,7 @@
     "office":"",
     "fleetNo": "市営",
     "image": "img/bus/city_lv290.png"
-  },"": {
+  },"00000018859182": {
     "plateNo": "2512",
     "model": "2KG-LR290J5",
     "office":"",
@@ -2406,12 +2400,18 @@
     "office":"",
     "fleetNo": "市営",
     "image": "img/bus/city_evmj.png"
-  },"": {
+  },"00000017873857": {
     "plateNo": "2518",
     "model": "EVM-J F8 series2",
     "office":"",
     "fleetNo": "市営",
     "image": "img/bus/city_evmj.png"
+  },"00000017856865": {
+    "plateNo": "2660",
+    "model": "2DG-HX9JLCE",
+    "office":"",
+    "fleetNo": "市営",
+    "image": "img/bus/city_poncho.png"
   },"": {
     "plateNo": "1163",
     "model": "PDG-LR234J2改",
