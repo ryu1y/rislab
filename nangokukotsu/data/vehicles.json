@@ -1854,7 +1854,7 @@
     "office":"",
     "fleetNo": "市営",
     "image": "img/bus/city_mp38.png"
-  },"": {
+  },"00000018808946": {
     "plateNo": "1673",
     "model": "QKG-MP38FM",
     "office":"",
@@ -2022,7 +2022,7 @@
     "office":"",
     "fleetNo": "市営",
     "image": "img/bus/city_city.png"
-  },"": {
+  },"00000019473023": {
     "plateNo": "1161",
     "model": "LJG-HU8JMGP",
     "office":"",
@@ -2322,7 +2322,7 @@
     "office":"",
     "fleetNo": "市営",
     "image": "img/bus/city_lv234.png"
-  },"": {
+  },"00000018515630": {
     "plateNo": "1430",
     "model": "QPG-LV234N3",
     "office":"",
