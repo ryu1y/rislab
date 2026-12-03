@@ -80,30 +80,6 @@
     "companyId": "jp_kagoshima_kagoshimacity_bus"
   },
   {
-    "routeId": "00000051084591",
-    "routeName": "市 70番線 塩屋ヶ元～古河良経由～東白浜",
-    "companyId": "jp_kagoshima_kagoshimacity_bus"
-  },
-  {
-    "routeId": "00000051079554",
-    "routeName": "市 70番線 塩屋ヶ元～東白浜",
-    "companyId": "jp_kagoshima_kagoshimacity_bus"
-  },
-  {
-    "routeId": "00000051060154",
-    "routeName": "市 70番線 東白浜～塩屋ヶ元",
-    "companyId": "jp_kagoshima_kagoshimacity_bus"
-  },
-  {
-    "routeId": "00000051039397",
-    "routeName": "市 70番線 東白浜～黒神口",
-    "companyId": "jp_kagoshima_kagoshimacity_bus"
-  },
-  {
-    "routeId": "00000051049708",
-    "routeName": "市 70番線 黒神口～東白浜",
-    "companyId": "jp_kagoshima_kagoshimacity_bus"
-  },{
     "routeId": "00000051168690",
     "routeName": "市 サクラジマアイランドビュー",
     "companyId": "jp_kagoshima_kagoshimacity_bus"
