@@ -611,10 +611,10 @@
     "image": "img/bus/kakou.png"
   },"00000013509467": {
     "plateNo": "2669",
-    "model": "",
+    "model": "PKG-RA274KAN",
     "office":"",
-    "fleetNo": "",
-    "image": "img/bus/kakou_.png"
+    "fleetNo": "東急バス",
+    "image": "img/bus/kakou_nishikotoukyu.png"
   },"00000013227167": {
     "plateNo": "2397",
     "model": "PKG-RA274KAN",
@@ -909,12 +909,12 @@
     "office":"せんだい号",
     "fleetNo": "東京空港交通",
     "image": "img/bus/kakou.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+  },"00000015239509": {
+    "plateNo": "719",
+    "model": "U-UA510LAN",
     "office":"",
-    "fleetNo": "",
-    "image": "img/bus/kakou_.png"
+    "fleetNo": "鹿児島交通",
+    "image": "img/bus/kakou_7etoei.png"
   },"": {
     "plateNo": "",
     "model": "",
@@ -1768,681 +1768,681 @@
     "plateNo": "1756",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000018411359": {
     "plateNo": "1755",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000018386661": {
     "plateNo": "1754",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000018466746": {
     "plateNo": "1753",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000018333270": {
     "plateNo": "1752",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000018761968": {
     "plateNo": "1751",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000019482540": {
     "plateNo": "1750",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000019749370": {
     "plateNo": "1748",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000019760903": {
     "plateNo": "1747",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"": {
     "plateNo": "1746",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000019019027": {
     "plateNo": "1678",
     "model": "QKG-MP38FM",
     "office":"北営業所",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000018451544": {
     "plateNo": "1677",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000018770045": {
     "plateNo": "1676",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000018722823": {
     "plateNo": "1675",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000018076661": {
     "plateNo": "1674",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000018808946": {
     "plateNo": "1673",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000019440763": {
     "plateNo": "1672",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
     },"": {
     "plateNo": "1671",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000019558079": {
     "plateNo": "1670",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000019693972": {
     "plateNo": "1669",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
   },"00000019001362": {
     "plateNo": "1535",
     "model": "QKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000018547305": {
     "plateNo": "1534",
     "model": "QKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000019189727": {
     "plateNo": "1533",
     "model": "QKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000018598382": {
     "plateNo": "1532",
     "model": "QKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000018700515": {
     "plateNo": "1531",
     "model": "QKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000018023235": {
     "plateNo": "1530",
     "model": "QKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000019378583": {
     "plateNo": "1529",
     "model": "QKG-MP38FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000019511229": {
     "plateNo": "1528",
     "model": "QKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000019773327": {
     "plateNo": "1527",
     "model": "QKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000019425039": {
     "plateNo": "1526",
     "model": "QKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000019326658": {
     "plateNo": "1525",
     "model": "QKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000018474221": {
     "plateNo": "1148",
     "model": "LKG-MP37FM",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp37.png"
   },"00000019640705": {
     "plateNo": "1287",
     "model": "LKG-KV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"00000019532641": {
     "plateNo": "1286",
     "model": "LKG-KV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"00000019141309": {
     "plateNo": "1285",
     "model": "LKG-KV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"00000019668197": {
     "plateNo": "1284",
     "model": "LKG-KV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"00000019353815": {
     "plateNo": "1283",
     "model": "LKG-KV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"00000019808254": {
     "plateNo": "1282",
     "model": "LKG-KV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"00000018916532": {
     "plateNo": "1281",
     "model": "LKG-KV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"00000019276731": {
     "plateNo": "1280",
     "model": "LKG-KV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"": {
     "plateNo": "1279",
     "model": "LKG-KV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"00000018610807": {
     "plateNo": "1278",
     "model": "LKG-KV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"00000019679799": {
     "plateNo": "1162",
     "model": "LJG-HU8JMGP",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_city.png"
   },"00000019473023": {
     "plateNo": "1161",
     "model": "LJG-HU8JMGP",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_city.png"
   },"00000019233560": {
     "plateNo": "1160",
     "model": "LJG-HU8JMGP",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_city.png"
   },"00000019309964": {
     "plateNo": "1019",
     "model": "BJG-HU8JMFP",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_city.png"
   },"": {
     "plateNo": "1018",
     "model": "BJG-HU8JMFP",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_city.png"
   },"00000018948163": {
     "plateNo": "1017",
     "model": "BJG-HU8JMFP",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_city.png"
   },"00000017966849": {
     "plateNo": "2572",
     "model": "2KG-KR290J5",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000017898913": {
     "plateNo": "1957",
     "model": "2KG-KR290J3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"": {
     "plateNo": "1159",
     "model": "PDG-KR234J2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"": {
     "plateNo": "1158",
     "model": "PDG-KR234J2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"": {
     "plateNo": "1157",
     "model": "PDG-KR234J2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"00000019758626": {
     "plateNo": "1156",
     "model": "PDG-KR234J2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
   },"": {
     "plateNo": "1564",
     "model": "SKG-HX9JLBE",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_poncho.png"
   },"00000018086724": {
     "plateNo": "2067",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019130927": {
     "plateNo": "2068",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019384695": {
     "plateNo": "2069",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000017918487": {
     "plateNo": "2077",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019041248": {
     "plateNo": "2076",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018163320": {
     "plateNo": "2075",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019363461": {
     "plateNo": "2074",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"": {
     "plateNo": "2073",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019404689": {
     "plateNo": "2072",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019659220": {
     "plateNo": "2070",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019190265": {
     "plateNo": "1962",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019029944": {
     "plateNo": "1961",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019204165": {
     "plateNo": "1960",
     "model": "2DG-LV290N2",
     "office":"北営業所",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019031223": {
     "plateNo": "1959",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019335238": {
     "plateNo": "1958",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019419874": {
     "plateNo": "1956",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019544183": {
     "plateNo": "1955",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018246552": {
     "plateNo": "1954",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018391998": {
     "plateNo": "1953",
     "model": "2DG-LV290N2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019349045": {
     "plateNo": "1873",
     "model": "QDG-LV290N1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019395871": {
     "plateNo": "1872",
     "model": "QDG-LV290N1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018367734": {
     "plateNo": "1871",
     "model": "QDG-LV290N1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000017901488": {
     "plateNo": "1870",
     "model": "QDG-LV290N1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018673837": {
     "plateNo": "1869",
     "model": "QDG-LV290N1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018639884": {
     "plateNo": "1868",
     "model": "QDG-LV290N1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018055832": {
     "plateNo": "1867",
     "model": "QDG-LV290N1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018183239": {
     "plateNo": "1866",
     "model": "QDG-LV290N1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
-  },"": {
+  },"00000018329046": {
     "plateNo": "1865",
     "model": "QDG-LV290N1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018288703": {
     "plateNo": "1864",
     "model": "QDG-LV290N1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000019499104": {
     "plateNo": "1504",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000018626863": {
     "plateNo": "1503",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000017959464": {
     "plateNo": "1502",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000018375289": {
     "plateNo": "1435",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000018495777": {
     "plateNo": "1434",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000018430722": {
     "plateNo": "1433",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000018668602": {
     "plateNo": "1432",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000018835344": {
     "plateNo": "1431",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000018515630": {
     "plateNo": "1430",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000019503794": {
     "plateNo": "1427",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000019594498": {
     "plateNo": "1426",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000018151922": {
     "plateNo": "1425",
     "model": "QPG-LV234N3",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000017884160": {
     "plateNo": "2516",
     "model": "2KG-LR290J5",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
-  },"": {
+  },"00000017922677": {
     "plateNo": "2515",
     "model": "2KG-LR290J5",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018264886": {
     "plateNo": "2514",
     "model": "2KG-LR290J5",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018846281": {
     "plateNo": "2513",
     "model": "2KG-LR290J5",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"00000018859182": {
     "plateNo": "2512",
     "model": "2KG-LR290J5",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
   },"": {
     "plateNo": "1429",
     "model": "SKG-LR290J1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000018231642": {
     "plateNo": "1428",
     "model": "SKG-LR290J1",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv234.png"
   },"00000018528529": {
     "plateNo": "1016",
     "model": "PKG-RA274MAN",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_nishiko.png"
   },"00000018224905": {
     "plateNo": "1015",
     "model": "PKG-RA274MAN",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_nishiko.png"
   },"00000019215433": {
     "plateNo": "2519",
     "model": "EVM-J F8 series2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_evmj.png"
   },"00000017873857": {
     "plateNo": "2518",
     "model": "EVM-J F8 series2",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_evmj.png"
   },"00000017856865": {
     "plateNo": "2660",
     "model": "2DG-HX9JLCE",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_poncho.png"
   },"": {
     "plateNo": "1163",
     "model": "PDG-LR234J2改",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_.png"
   }
 ,"": {
     "plateNo": "357",
     "model": "KK-LR233J1改",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_.png"
   }
 ,"": {
     "plateNo": "680",
     "model": "U-RR3HGAA改",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_.png"
   },"00000018252750": {
     "plateNo": "126",
     "model": "KK-RX4JFEA",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_poncho.png"
   },"00000019573279": {
     "plateNo": "125",
     "model": "KK-RX4JFEA",
     "office":"",
-    "fleetNo": "市営",
+    "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_poncho.png"
   },
   "00000018485304": {
@@ -2454,7 +2454,7 @@
     "plateNo": "207",
     "model": "KK-MJ26HF改/",
     "office":"",
-    "fleetNo": "市営"
+    "fleetNo": "鹿児島市交通局"
   },
   "00000020537490": {
     "plateNo": "1113",
@@ -2502,6 +2502,12 @@
   },"00000020549679": {
     "plateNo": "1420",
     "model": "QKG-LV234N3",
+    "office":"",
+    "fleetNo": "JR",
+    "image": "img/bus/jr_lv234.png"
+  },"00000020523620": {
+    "plateNo": "1804",
+    "model": "PKG-LV234N2",
     "office":"",
     "fleetNo": "JR",
     "image": "img/bus/jr_lv234.png"
