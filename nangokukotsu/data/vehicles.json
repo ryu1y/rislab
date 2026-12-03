@@ -1033,7 +1033,7 @@
     "model": "PJ-MP35JM",
     "office":"本城車庫",
     "fleetNo": "南国交通",
-    "image": "img/bus/nangoku_mp35.png"
+    "image": "img/bus/nangoku_mp37.png"
   },"00000023046051": {
     "plateNo": "2219",
     "model": "PJ-MP35JM",
@@ -1241,7 +1241,7 @@
     "model": "PJ-MP35JM",
     "office":"",
     "fleetNo": "南国交通",
-    "image": "img/bus/nangoku_mp35.png"
+    "image": "img/bus/nangoku_mp37.png"
   },"00000023141865": {
     "plateNo": "2198",
     "model": "PJ-MP35JM",
@@ -1259,7 +1259,7 @@
     "model": "KC-MP717MT",
     "office":"",
     "fleetNo": "高槻市交通部",
-    "image": "img/bus/nangoku_mp35.png"
+    "image": "img/bus/nangoku_mp37.png"
   },"00000005186263": {
     "plateNo": "2702",
     "model": "LKG-MP37FK",
@@ -1396,8 +1396,8 @@
     "plateNo": "1800",
     "model": "KL-MP35JM",
     "office":"",
-    "fleetNo": "江ノ電",
-    "image": "img/bus/nangoku_mp35.png"
+    "fleetNo": "江ノ電バス",
+    "image": "img/bus/nangoku_mp37.png"
   },"000000023173170": {
     "plateNo": "2195",
     "model": "PJ-MP35JM",
@@ -1409,7 +1409,7 @@
     "model": "KL-MP35JM",
     "office":"",
     "fleetNo": "相鉄バス",
-    "image": "img/bus/nangoku_mp35.png"
+    "image": "img/bus/nangoku_mp37.png"
   },"00000005393228": {
     "plateNo": "874",
     "model": "KC-HU3KMCA",
@@ -1559,7 +1559,7 @@
     "model": "KC-MP717MT",
     "office":"",
     "fleetNo": "高槻市交通部",
-    "image": "img/bus/nangoku_mp35.png"
+    "image": "img/bus/nangoku_mp37.png"
   },"00000023252101": {
     "plateNo": "2181",
     "model": "2DG-KV290N3",
