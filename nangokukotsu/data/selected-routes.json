@@ -1,4 +1,113 @@
 [
+  {
+    "routeId": "00000050886241",
+    "routeName": "市 60番線 塩屋ヶ元～東白浜～桜島港",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000050981331",
+    "routeName": "市 60番線 東白浜～桜島支所～桜島港",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000050907873",
+    "routeName": "市 60番線 東白浜～桜島支所～桜島港",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051907053",
+    "routeName": "市 60番線 東白浜～桜島支所～桜島病院前",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000050940479",
+    "routeName": "市 60番線 東白浜～桜島支所～桜島苑",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051009184",
+    "routeName": "市 60番線 東白浜～桜島支所～桜島苑",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051885770",
+    "routeName": "市 60番線 東白浜～桜島支所～福祉センター",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000050895459",
+    "routeName": "市 60番線 桜島港～桜島支所～東白浜",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000050976347",
+    "routeName": "市 60番線 桜島港～桜島支所～東白浜",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051894075",
+    "routeName": "市 60番線 桜島病院前～桜島支所～東白浜",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000050962040",
+    "routeName": "市 60番線 桜島病院前～桜島港",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051021420",
+    "routeName": "市 60番線 桜島病院～桜島港",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000050994099",
+    "routeName": "市 60番線 桜島苑～桜島支所～東白浜",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000050938910",
+    "routeName": "市 60番線 桜島苑～桜島支所～東白浜",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000050919742",
+    "routeName": "市 60番線 桜島苑～桜島港～東白浜～塩屋ヶ元",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051871791",
+    "routeName": "市 60番線 福祉センター～桜島支所～東白浜",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051084591",
+    "routeName": "市 70番線 塩屋ヶ元～古河良経由～東白浜",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051079554",
+    "routeName": "市 70番線 塩屋ヶ元～東白浜",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051060154",
+    "routeName": "市 70番線 東白浜～塩屋ヶ元",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051039397",
+    "routeName": "市 70番線 東白浜～黒神口",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
+  {
+    "routeId": "00000051049708",
+    "routeName": "市 70番線 黒神口～東白浜",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },{
+    "routeId": "00000051168690",
+    "routeName": "市 サクラジマアイランドビュー",
+    "companyId": "jp_kagoshima_kagoshimacity_bus"
+  },
 
   {
     "routeId": "00000051572833",
