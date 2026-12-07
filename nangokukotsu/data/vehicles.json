@@ -927,18 +927,18 @@
     "office":"",
     "fleetNo": "東急バス",
     "image": "img/bus/kakou_nishikotoukyu.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+  },"00000014503127": {
+    "plateNo": "2415",
+    "model": "PJ-LV234N1",
     "office":"",
-    "fleetNo": "",
+    "fleetNo": "神奈川中央交通",
     "image": "img/bus/kakou_.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
-    "office":"",
+  },"00000013006843": {
+    "plateNo": "1607",
+    "model": "LDG-RD00",
+    "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou_.png"
+    "image": "img/bus/kakou.png"
   },"": {
     "plateNo": "",
     "model": "",
@@ -2076,7 +2076,7 @@
     "office":"",
     "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_kv234.png"
-  },"": {
+  },"00000019524536": {
     "plateNo": "1157",
     "model": "PDG-KR234J2",
     "office":"",
@@ -2452,8 +2452,23 @@
     "fleetNo": "シティビュー"
   },"00000018604158": {
     "plateNo": "207",
-    "model": "KK-MJ26HF改/",
+    "model": "KK-MJ26HF改",
     "office":"",
+    "fleetNo": "鹿児島市交通局"
+  },"00000018813525": {
+    "plateNo": "211",
+    "model": "KK-MJ26HF改",
+    "office":"",
+    "fleetNo": "鹿児島市交通局"
+  },"00000019315002": {
+    "plateNo": "216",
+    "model": "KK-MJ26HF改",
+    "office":"",
+    "fleetNo": "鹿児島市交通局"
+  },"00000021035914": {
+    "plateNo": "1117",
+    "model": "2DG-KV290N2",
+    "office":"サクラジマアイランドビュー",
     "fleetNo": "鹿児島市交通局"
   },
   "00000020537490": {
