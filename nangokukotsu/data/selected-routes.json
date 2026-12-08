@@ -80,12 +80,6 @@
     "companyId": "jp_kagoshima_kagoshimacity_bus"
   },
   {
-    "routeId": "00000051168690",
-    "routeName": "市 サクラジマアイランドビュー",
-    "companyId": "jp_kagoshima_kagoshimacity_bus"
-  },
-
-  {
     "routeId": "00000051572833",
     "routeName": "市 10番線 高齢者福祉センター伊敷～中央高校前～鴨池港",
     "companyId": "jp_kagoshima_kagoshimacity_bus"
@@ -522,12 +516,12 @@
     "companyId": "jp_kagoshima_kagoshimacity_bus"
   },{
     "routeId": "00000052692529",
-    "routeName": "薩摩郡山→明桜館前→中央→鹿児島駅",
+    "routeName": "薩摩郡山→明桜館前→中央駅→鹿児島駅",
     "companyId": "jp_kagoshima_jrkyushubus"
   },
   {
     "routeId": "00000052684428",
-    "routeName": "鹿児島→中央→明桜館前→薩摩郡山",
+    "routeName": "鹿児島駅→中央駅→明桜館前→薩摩郡山",
     "companyId": "jp_kagoshima_jrkyushubus"
   },{
     "routeId": "00000052705310",
@@ -561,7 +555,7 @@
   },
   {
     "routeId": "00000135412149",
-    "routeName": "鹿駅→中央→明高→宮之城",
+    "routeName": "鹿児島駅→中央駅→明桜館前→宮之城",
     "companyId": "jp_kagoshima_jrkyushubus"
   },
   {
@@ -578,117 +572,6 @@
     "routeId": "00000052573932",
     "routeName": "薩摩中央高校→小山田→中央駅→鹿児島駅",
     "companyId": "jp_kagoshima_jrkyushubus"
-  },
-  
-  {
-    "routeId": "00000043919530",
-    "routeName": "【屋久島(下り)】永田-安房港-栗生橋",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000074839741",
-    "routeName": "【屋久島(上り)】栗生橋-安房港-永田",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000044569630",
-    "routeName": "【屋久島(下り)】永田-栗生橋",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000044306871",
-    "routeName": "【屋久島(上り)】栗生橋-永田",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000043619292",
-    "routeName": "【屋久島(下り)】永田-安房港-いわさきホテル",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000044310710",
-    "routeName": "【屋久島(上り)】いわさきホテル-安房港-永田",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000044576371",
-    "routeName": "【屋久島(下り)】宮之浦港-安房港-大川の滝",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000044325070",
-    "routeName": "【屋久島(上り)】大川の滝-安房港-宮之浦港",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000043677095",
-    "routeName": "【屋久島】宮之浦港-白谷雲水峡",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000044343781",
-    "routeName": "【屋久島】白谷雲水峡-宮之浦港",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000044357367",
-    "routeName": "【屋久島】紀元杉-合庁前",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000043727209",
-    "routeName": "【屋久島】合庁前-安房港-紀元杉",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000044602461",
-    "routeName": "【屋久島(上り)】宮之浦港-永田",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000043760611",
-    "routeName": "【屋久島】屋久杉自然館-いわさきホテル",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000043777001",
-    "routeName": "【屋久島】いわさきホテル-屋久杉自然館-安房港",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000043787631",
-    "routeName": "【屋久島】シーサイド-屋久杉自然館",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000043791810",
-    "routeName": "【屋久島(下り)】宮之浦港-シーサイド-安房港",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000044521037",
-    "routeName": "【屋久島】屋久杉自然館-シーサイド",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000043817250",
-    "routeName": "【屋久島(下り)】永田-いわさきホテル",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000044371390",
-    "routeName": "【屋久島(上り)】いわさきホテル-永田",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000043835045",
-    "routeName": "【屋久島(下り)】宮之浦港-安房港-栗生橋",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
-  },
-  {
-    "routeId": "00000043879803",
-    "routeName": "【屋久島(下り)】JRホテル-栗生橋",
-    "companyId": "jp_kagoshima_kagoshimakotsu"
   },
   {"routeId":"00000060469759","routeName":"【10】広木農協前-天神南-中央駅-高齢者福祉センター伊敷","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000060471081","routeName":"【10】高齢者福祉センター伊敷-中央駅西口-天神南-広木農協前","companyId":"jp_kagoshima_kagoshimakotsu"},
@@ -752,12 +635,12 @@
   {"routeId":"00000130432535","routeName":"【加世田】鹿児島-加世田","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000041934023","routeName":"天文館-中央駅・直行-鹿児島空港","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000117089087","routeName":"【せん】川内営業所-南九州道-鹿児島中央駅","companyId":"jp_kagoshima_kagoshimakotsu"},
-  {"routeId":"00000041420237","routeName":"【指宿】ヘルシーランド入口-指宿駅-鹿児島","companyId":"jp_kagoshima_kagoshimakotsu"},
-  {"routeId":"00000041411435","routeName":"【指宿】鹿児島-指宿駅-ヘルシーランド入口","companyId":"jp_kagoshima_kagoshimakotsu"},
+  {"routeId":"00000041420237","routeName":"【指宿】たまて箱温泉-指宿駅-鹿児島","companyId":"jp_kagoshima_kagoshimakotsu"},
+  {"routeId":"00000041411435","routeName":"【指宿】鹿児島-指宿駅-たまて箱温泉","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000043388172","routeName":"【指知】指宿いわさきホテル-指宿駅-喜入駅前-知覧-武家屋敷入口","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000043392683","routeName":"【指知】武家屋敷入口-知覧-喜入駅前-指宿駅-指宿いわさきホテル","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000043428019","routeName":"【指空】指宿-直行-鹿児島空港","companyId":"jp_kagoshima_kagoshimakotsu"},
-  {"routeId":"00000043432572","routeName":"【指空】鹿児島空港-直行-指宿","companyId":"jp_kagoshima_kagoshimakotsumakotsu"},
+  {"routeId":"00000043432572","routeName":"【指空】鹿児島空港-直行-指宿","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000043376007","routeName":"【東大川】東大川-大川-頴娃-開聞口-利永-指宿駅-なのはな館","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000043360319","routeName":"【東大川】なのはな館-指宿駅-利永-開聞口-頴娃-大川-東大川","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000130285773","routeName":"【枕崎】枕崎-川辺高校-鹿児島","companyId":"jp_kagoshima_kagoshimakotsu"},
@@ -769,8 +652,8 @@
   {"routeId":"00000108825073","routeName":"【深夜バス】金生町-紫原-桜ヶ丘-星ヶ峯","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000120452006","routeName":"【熊本】熊本桜町バスターミナル-人吉IC-高速船ターミナル","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000120467655","routeName":"【熊本】高速船ターミナル-人吉IC-熊本桜町バスターミナル","companyId":"jp_kagoshima_kagoshimakotsu"},
-  {"routeId":"00000130419491","routeName":"【知覧】特攻観音入口-鹿児島","companyId":"jp_kagoshima_kagoshimakotsumakotsu"},
-  {"routeId":"00000130399887","routeName":"【知覧】鹿児島-特攻観音入口","companyId":"jp_kagoshima_kagoshimakotsu"},
+  {"routeId":"00000130419491","routeName":"【知覧】知覧特攻観音入口-鹿児島","companyId":"jp_kagoshima_kagoshimakotsu"},
+  {"routeId":"00000130399887","routeName":"【知覧】鹿児島-知覧特攻観音入口","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000120514520","routeName":"【福岡】西鉄天神バスターミナル-鹿児島空港南-高速伊敷-高速船ターミナル","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000120475014","routeName":"【福岡】西鉄天神バスターミナル-鹿児島空港南-高速船ターミナル","companyId":"jp_kagoshima_kagoshimakotsu"},
   {"routeId":"00000120491256","routeName":"【福岡】西鉄天神バスターミナル-鹿児島空港-高速伊敷-高速船ターミナル","companyId":"jp_kagoshima_kagoshimakotsu"},
@@ -932,8 +815,8 @@
   {"routeId":"00000151353756","routeName":"【N46-5】武岡台高校⇒西田小前⇒鹿児島駅前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000151340540","routeName":"【N46】吉野支所⇒かけごし・明和⇒武岡台高校","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000151377698","routeName":"【N46】市役所前⇒かけごし・明和⇒番屋下","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000151405170","routeName":"【N50】吉野ゴルフ場前⇒無線前・教育センター前⇒西原食品","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000151393797","routeName":"【N50】西原食品⇒教育センター前・無線前⇒吉野ゴルフ場前","companyId":"jp_kagoshima_nangokukotsu"},
+  {"routeId":"00000151405170","routeName":"【N50】吉野ゴルフ場前⇒無線前・教育センター前⇒西原食品工場","companyId":"jp_kagoshima_nangokukotsu"},
+  {"routeId":"00000151393797","routeName":"【N50】西原食品工場⇒教育センター前・無線前⇒吉野ゴルフ場前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000151226019","routeName":"【N5】池田高校前⇒田上⇒中別府団地","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000151248577","routeName":"【N6】大峯団地車庫前⇒田上⇒宮之浦団地北","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000100884000","routeName":"【N6】武岡台高校⇒東・西⇒宮之浦団地北","companyId":"jp_kagoshima_nangokukotsu"},
@@ -965,7 +848,6 @@
   {"routeId":"00000019344056","routeName":"【N1】大峯団地車庫前⇒西郷・ト⇒吉田インター前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000018352975","routeName":"【N1】大峯団地車庫前⇒西郷団地⇒吉田インター前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000018270981","routeName":"【N1】大峯団地車庫前⇒西郷団地・無線前⇒花棚","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000020299243","routeName":"【N1】市立病院⇒無線前⇒吉田インター前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000020203655","routeName":"【N1】武岡台高校⇒入口⇒吉田インター前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000020061689","routeName":"【N1】武岡台高校⇒ハイランド東⇒吉田インター前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000019447689","routeName":"【N1】武岡台高校⇒ハイランド東⇒花棚","companyId":"jp_kagoshima_nangokukotsu"},
@@ -984,7 +866,6 @@
   {"routeId":"00000045265785","routeName":"【N28】文化工芸村⇒8丁目・トンネル⇒鹿児島駅前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000071752416","routeName":"【N28】鹿児島実業⇒8丁目・トンネル⇒鹿児島駅前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000071709161","routeName":"【N2】武岡台高校⇒明和・かけごし⇒旭ヶ丘中央","companyId":"jp_kagoshima_nangokukotsu"},
-
   {"routeId":"00000071586819","routeName":"【N38】明和⇒騎射場⇒鴨池港","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000071027914","routeName":"【N38】鴨池港⇒騎射場⇒明和","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000071630063","routeName":"【N39】中央駅⇒鴨池港","companyId":"jp_kagoshima_nangokukotsu"},
@@ -1018,10 +899,6 @@
   {"routeId":"00000045240770","routeName":"出水BC⇒阿久根市役所","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000045292843","routeName":"出水BC⇒高尾野⇒だんだん市場前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000045373292","routeName":"川内駅⇒串木野新港","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000045504681","routeName":"【市4】北営業所⇒玉里団地⇒鹿児島中央駅","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000045474297","routeName":"【市4】北営業所⇒玉里団地⇒鹿児島中央駅","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000045466730","routeName":"【市4】鹿児島中央駅⇒玉里団地⇒北営業所","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000045490868","routeName":"【市4】鹿児島中央駅⇒玉里団地⇒北営業所","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000045220600","routeName":"だんだん市場⇒折口駅前⇒佐潟口","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000045369604","routeName":"祁答院支所⇒横断シャトル⇒川内駅","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000045401794","routeName":"西方駅前⇒阿久根新港","companyId":"jp_kagoshima_nangokukotsu"},
@@ -1039,7 +916,7 @@
   {"routeId":"00000018145739","routeName":"【N2】西陵七丁目⇒田上⇒旭ヶ丘中央","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000017927922","routeName":"【N2】鹿児島中央駅⇒早馬⇒旭ヶ丘中央","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000019801939","routeName":"【N3】武岡台高校⇒ハイランド東⇒吉野公園","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000020379258","routeName":"【4-2】鹿児島中央駅⇒ゴルフ中別府⇒鹿児島中央駅","companyId":"jp_kagoshima_nangokukotsu"},
+  {"routeId":"00000020379258","routeName":"【N4-2】鹿児島中央駅⇒ゴルフ中別府⇒鹿児島中央駅","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000020183809","routeName":"【N4】健生苑前⇒田上・布ヶ谷⇒吉野ゴルフ場","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000019703910","routeName":"【N4】大峯団地車庫⇒田上・布ヶ谷⇒吉野ゴルフ場","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000018926354","routeName":"【N4】武岡台高校⇒ハイランド東⇒吉野ゴルフ場","companyId":"jp_kagoshima_nangokukotsu"},
@@ -1047,7 +924,7 @@
   {"routeId":"00000018640621","routeName":"【N4】西陵七丁目⇒トン・布ヶ谷⇒吉野ゴルフ場","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000018438402","routeName":"【N4】西陵七丁目⇒田上・布ヶ谷⇒吉野ゴルフ場","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000017882629","routeName":"【N4】鹿児島中央駅⇒布ヶ谷⇒吉野ゴルフ場","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000020388648","routeName":"【5-2】鹿児島中央駅⇒中別府ゴルフ⇒鹿児島中央駅","companyId":"jp_kagoshima_nangokukotsu"},
+  {"routeId":"00000020388648","routeName":"【N5-2】鹿児島中央駅⇒中別府ゴルフ⇒鹿児島中央駅","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000019816188","routeName":"【N5】健生苑前⇒田上⇒中別府団地","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000020529173","routeName":"【N5】大峯団地車庫前⇒田上⇒中別府団地","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000018863966","routeName":"【N5】武岡台高校⇒ハイランド東⇒中別府団地","companyId":"jp_kagoshima_nangokotsu"},
@@ -1077,7 +954,7 @@
   {"routeId":"00000019190093","routeName":"【N8】武岡ハイランド⇒東・坂元⇒緑ヶ丘団地南","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000018741908","routeName":"【N8】西陵七丁目⇒トンネル⇒緑ヶ丘団地南","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000017940269","routeName":"【N8】鹿児島中央駅⇒坂元⇒緑ヶ丘団地南","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000019880906","routeName":"【Ｎ1-5】西陵七丁目⇒トンネル・無線前⇒教育センター前","companyId":"jp_kagoshima_nangokukotsu"},
+  {"routeId":"00000019880906","routeName":"【N1-5】西陵七丁目⇒トンネル・無線前⇒教育センター前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000018088450","routeName":"【N9】健生苑前⇒田上⇒伊敷小前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000019037424","routeName":"【N9】武岡ハイランド⇒ハイランド入口⇒伊敷小前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000020080025","routeName":"【N9】武岡ハイランド⇒ハイランド東⇒伊敷小前","companyId":"jp_kagoshima_nangokukotsu"},
@@ -1188,7 +1065,7 @@
   {"routeId":"00000021169098","routeName":"鹿児島空港⇒陵南小・イオン⇒楠田","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000020751556","routeName":"鹿児島空港〜陵南〜帖佐駅","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000112856019","routeName":"【N15】宮之浦団地北⇒大峯団地車庫","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000112871097","routeName":"【N40】武岡台高校線","companyId":"jp_kagoshima_nangokukotsu"},
+  {"routeId":"00000112871097","routeName":"【N40】伊敷NT西入口⇒明和⇒武岡台高校","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000112880495","routeName":"【N46】鹿児島駅前⇒武岡台高校","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000112890883","routeName":"【N19】教育センター前⇒鴨池港","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000112909656","routeName":"【N7】鹿児島中央駅⇒教育センター前","companyId":"jp_kagoshima_nangokukotsu"},
@@ -1314,7 +1191,120 @@
   {"routeId":"00000081511796","routeName":"【N46-4】鹿児島駅前⇒中之平⇒明和","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000081523110","routeName":"【N46-4】明和⇒中之平⇒鹿児島駅前","companyId":"jp_kagoshima_nangokukotsu"},
   {"routeId":"00000080819089","routeName":"京セラ第二ブロック工場前⇒川内駅⇒鹿児島空港","companyId":"jp_kagoshima_nangokukotsu"},
-  {"routeId":"00000080824048","routeName":"鹿児島空港⇒川内駅⇒京セラ第二ブロック工場前","companyId":"jp_kagoshima_nangokukotsu"}
+  {"routeId":"00000080824048","routeName":"鹿児島空港⇒川内駅⇒京セラ第二ブロック工場前","companyId":"jp_kagoshima_nangokukotsu"},
+
+
+  
+  {
+    "routeId": "00000043919530",
+    "routeName": "【屋久島(下り)】永田-安房港-栗生橋",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000074839741",
+    "routeName": "【屋久島(上り)】栗生橋-安房港-永田",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000044569630",
+    "routeName": "【屋久島(下り)】永田-栗生橋",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000044306871",
+    "routeName": "【屋久島(上り)】栗生橋-永田",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000043619292",
+    "routeName": "【屋久島(下り)】永田-安房港-いわさきホテル",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000044310710",
+    "routeName": "【屋久島(上り)】いわさきホテル-安房港-永田",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000044576371",
+    "routeName": "【屋久島(下り)】宮之浦港-安房港-大川の滝",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000044325070",
+    "routeName": "【屋久島(上り)】大川の滝-安房港-宮之浦港",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000043677095",
+    "routeName": "【屋久島】宮之浦港-白谷雲水峡",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000044343781",
+    "routeName": "【屋久島】白谷雲水峡-宮之浦港",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000044357367",
+    "routeName": "【屋久島】紀元杉-合庁前",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000043727209",
+    "routeName": "【屋久島】合庁前-安房港-紀元杉",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000044602461",
+    "routeName": "【屋久島(上り)】宮之浦港-永田",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000043760611",
+    "routeName": "【屋久島】屋久杉自然館-いわさきホテル",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000043777001",
+    "routeName": "【屋久島】いわさきホテル-屋久杉自然館-安房港",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000043787631",
+    "routeName": "【屋久島】シーサイド-屋久杉自然館",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000043791810",
+    "routeName": "【屋久島(下り)】宮之浦港-シーサイド-安房港",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000044521037",
+    "routeName": "【屋久島】屋久杉自然館-シーサイド",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000043817250",
+    "routeName": "【屋久島(下り)】永田-いわさきホテル",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000044371390",
+    "routeName": "【屋久島(上り)】いわさきホテル-永田",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000043835045",
+    "routeName": "【屋久島(下り)】宮之浦港-安房港-栗生橋",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  },
+  {
+    "routeId": "00000043879803",
+    "routeName": "【屋久島(下り)】JRホテル-栗生橋",
+    "companyId": "jp_kagoshima_kagoshimakotsu"
+  }
 
 ]
 
