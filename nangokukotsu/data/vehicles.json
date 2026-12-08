@@ -600,7 +600,7 @@
   },"00000013599994": {
     "plateNo": "1059",
     "model": "KC-UA460LAN",
-    "office":"",
+    "office":"鹿児島/皆房",
     "fleetNo": "鹿児島交通",
     "image": "img/bus/kakou_nishikosyoki.png"
   },"00000013659908": {
@@ -939,23 +939,23 @@
     "office":"リムジン",
     "fleetNo": "",
     "image": "img/bus/kakou.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+  },"00000014995275": {
+    "plateNo": "2640",
+    "model": "PKG-LV234L2",
     "office":"",
-    "fleetNo": "",
+    "fleetNo": "国際興業バス",
     "image": "img/bus/kakou_.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+  },"00000013683450": {
+    "plateNo": "2260",
+    "model": "KL-LV280L1改",
     "office":"",
-    "fleetNo": "",
+    "fleetNo": "東武バス",
     "image": "img/bus/kakou_.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+  },"00000012430767": {
+    "plateNo": "2202",
+    "model": "KK-LR233J1改",
     "office":"",
-    "fleetNo": "",
+    "fleetNo": "立川バス",
     "image": "img/bus/kakou_.png"
   },"": {
     "plateNo": "",
@@ -990,7 +990,7 @@
   },"00000022824977": {
     "plateNo": "2278",
     "model": "PJ-MP35JM",
-    "office":"",
+    "office":"鹿児島/本名",
     "fleetNo": "神奈川中央交通",
     "image": "img/bus/nangoku_mp35kana.png"
   },"00000029095218": {
@@ -1031,7 +1031,7 @@
   },"00000004138458": {
     "plateNo": "666",
     "model": "PJ-MP35JM",
-    "office":"本城車庫",
+    "office":"鹿児島/本城",
     "fleetNo": "南国交通",
     "image": "img/bus/nangoku_mp37.png"
   },"00000023046051": {
@@ -1061,7 +1061,7 @@
   },"00000004655193": {
     "plateNo": "1787",
     "model": "QRG-KV290Q1",
-    "office":"",
+    "office":"鹿児島/宮之浦団地",
     "fleetNo": "南国交通"
   },"00000004779152": {
     "plateNo": "1252",
@@ -1443,7 +1443,7 @@
   },"00000022884339": {
     "plateNo": "2297",
     "model": "PJ-LV234N1",
-    "office":"",
+    "office":"鹿児島/本名",
     "fleetNo": "神奈川中央交通",
     "image": "img/bus/nangoku_lv234.png"
   },"00000023126406": {
@@ -1551,7 +1551,7 @@
   },"0000023164992": {
     "plateNo": "2193",
     "model": "PJ-LV234N1",
-    "office":"",
+    "office":"鹿児島/旭ヶ丘",
     "fleetNo": "神奈川中央交通",
     "image": "img/bus/nangoku_mp35kana.png"
   },"00000005091887": {
@@ -1568,13 +1568,13 @@
   },"00000023288530": {
     "plateNo": "2180",
     "model": "2DG-KV290N3",
-    "office":"",
+    "office":"鹿児島/宮之浦団地",
     "fleetNo": "南国交通",
     "image": "img/bus/nangoku_.png"
   },"00000005510161": {
     "plateNo": "671",
     "model": "PA-LR234J1改",
-    "office":"楠田車庫",
+    "office":"鹿児島/楠田",
     "fleetNo": "南国交通",
     "image": "img/bus/nangoku_lv234.png"
   },"00000023088141": {
@@ -1640,7 +1640,7 @@
   },"00000023063368": {
     "plateNo": "2211",
     "model": "PJ-MP35JM",
-    "office":"",
+    "office":"鹿児島/本名",
     "fleetNo": "神奈川中央交通",
     "image": "img/bus/nangoku_mp35kana.png"
   },"00000023038036": {
@@ -1655,27 +1655,27 @@
     "office":"",
     "fleetNo": "神奈川中央交通",
     "image": "img/bus/nangoku_mp35kana.png"
-  },"": {
-    "plateNo": "",
+  },"00000005522495": {
+    "plateNo": "863",
     "model": "",
     "office":"",
-    "fleetNo": "",
-    "image": "img/bus/nangoku_.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+    "fleetNo": "南国交通",
+    "image": "img/bus/nangoku_cubic.png"
+  },"00000005153741": {
+    "plateNo": "1775",
+    "model": "KL-MP35JM",
+    "office":"空自/伊佐",
+    "fleetNo": "神奈川中央交通",
+    "image": "img/bus/nangoku_mp35kana.png"
+  },"00000033594163": {
+    "plateNo": "2574",
+    "model": "PJ-LV234N1",
     "office":"",
-    "fleetNo": "",
-    "image": "img/bus/nangoku_.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
-    "office":"",
-    "fleetNo": "",
-    "image": "img/bus/nangoku_.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+    "fleetNo": "西武総合企画",
+    "image": "img/bus/nangoku_lv234.png"
+  },"00000023267828": {
+    "plateNo": "2178?",
+    "model": "2DG-LV290N3",
     "office":"",
     "fleetNo": "",
     "image": "img/bus/nangoku_.png"
@@ -2432,6 +2432,12 @@
     "office":"",
     "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_.png"
+  },"00000018069679": {
+    "plateNo": "127",
+    "model": "KK-RX4JFEA",
+    "office":"",
+    "fleetNo": "鹿児島市交通局",
+    "image": "img/bus/city_poncho.png"
   },"00000018252750": {
     "plateNo": "126",
     "model": "KK-RX4JFEA",
