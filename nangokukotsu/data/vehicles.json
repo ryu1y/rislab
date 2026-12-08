@@ -86,7 +86,7 @@
   "00000012644267": {
     "plateNo": "1048",
     "model": "KC-MP717MT",
-    "office":"",
+    "office":"加世田",
     "fleetNo": "",
     "image": "img/bus/kakou_mp35kana.png"
   },
@@ -376,7 +376,7 @@
   },"00000013516877": {
     "plateNo": "2571",
     "model": "PKG-RA274KAN",
-    "office":"",
+    "office":"指宿",
     "fleetNo": "東急バス",
     "image": "img/bus/kakou_nishikokouki.png"
   },"00000014279866": {
@@ -473,7 +473,7 @@
   },"00000012655262": {
     "plateNo": "1039",
     "model": "KC-HU3KMCA",
-    "office":"",
+    "office":"枕崎",
     "fleetNo": "鹿児島交通",
     "image": "img/bus/kakou_hu.png"
   },"00000014875967": {
@@ -534,13 +534,13 @@
   },"00000012334678": {
     "plateNo": "1492",
     "model": "KC-LV280L",
-    "office":"",
+    "office":"枕崎",
     "fleetNo": "神戸市交通局",
     "image": "img/bus/kakou_cubic.png"
   },"00000012532539": {
     "plateNo": "1910",
     "model": "KC-MP317K",
-    "office":"",
+    "office":"加世田/知覧",
     "fleetNo": "阪急バス",
     "image": "img/bus/kakou_nishiko.png"
   },"00000015341210": {
@@ -588,7 +588,7 @@
   },"00000012326292": {
     "plateNo": "1646",
     "model": "KC-LV280N",
-    "office":"",
+    "office":"川内/伊集院",
     "fleetNo": "神戸市交通局",
     "image": "img/bus/kakou_cubic.png"
   },"00000013025585": {
@@ -762,7 +762,7 @@
   },"00000014528190": {
     "plateNo": "2448",
     "model": "PKG-RA274RBN改",
-    "office":"こしきじま号",
+    "office":"川内",
     "fleetNo": "東京空港交通",
     "image": "img/bus/kakou.png"
   },"00000014649596": {
@@ -816,7 +816,7 @@
   },"00000014579820": {
     "plateNo": "2126",
     "model": "KL-MP35JK",
-    "office":"",
+    "office":"指宿",
     "fleetNo": "阪急バス",
     "image": "img/bus/kakou_nishiko.png"
   },"00000013412059": {
