@@ -1,0 +1,45 @@
+
+name: Update Matsumoto bus data
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-matsumoto-data
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch latest bus positions
+        run: |
+          curl --fail --location --silent --show-error \
+            "https://dashboard.wakoticket.net/information/alpicokotsu/latlon.csv" \
+            --output matsumoto/data/latlon.csv
+
+      - name: Refresh bus stops
+        run: |
+          curl --fail --location --silent --show-error \
+            "https://dashboard.wakoticket.net/information/alpicokotsu/bus_stop.csv" \
+            --output matsumoto/data/bus_stop.csv
+
+      - name: Commit updated data
+        run: |
+          if git diff --quiet -- matsumoto/data/latlon.csv matsumoto/data/bus_stop.csv; then
+            echo "No data changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add matsumoto/data/latlon.csv matsumoto/data/bus_stop.csv
+          git commit -m "Update Matsumoto bus data"
+          git push
