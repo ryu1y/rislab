@@ -452,7 +452,7 @@
     "model": "PKG-RA274RBN改",
     "office":"",
     "fleetNo": "東京空港交通",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_ra.png"
   },"00000014744693": {
     "plateNo": "1897",
     "model": "KL-LV834L1",
@@ -491,7 +491,7 @@
     "model": "PKG-RA274RBN",
     "office":"",
     "fleetNo": "東京空港交通",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_ra.png"
   },"00000012122969": {
     "plateNo": "1541",
     "model": "KC-LV380L",
@@ -728,7 +728,7 @@
     "model": "ADG-RA273RBN改",
     "office":"せんだい号",
     "fleetNo": "東京空港交通",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_ra.png"
   },"00000013825624": {
     "plateNo": "956",
     "model": "KC-HU2MMCA",
@@ -764,7 +764,7 @@
     "model": "PKG-RA274RBN改",
     "office":"川内",
     "fleetNo": "東京空港交通",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_ra.png"
   },"00000014649596": {
     "plateNo": "2208",
     "model": "KL-JP252NAN改",
@@ -842,7 +842,7 @@
     "model": "PKG-RA274RBN改",
     "office":"リレー号",
     "fleetNo": "東京空港交通",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_ra.png"
   },"00000013138542": {
     "plateNo": "2015",
     "model": "KC-MP747M",
@@ -878,7 +878,7 @@
     "model": "KL-RA552RBN",
     "office":"せんだい号",
     "fleetNo": "東京空港交通",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_ra.png"
   },"00000012725399": {
     "plateNo": "1665",
     "model": "KC-HU3KLCA",
@@ -908,7 +908,7 @@
     "model": "PKG-RA274RBN改",
     "office":"せんだい号",
     "fleetNo": "東京空港交通",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_ra.png"
   },"00000015239509": {
     "plateNo": "719",
     "model": "U-UA510LAN",
