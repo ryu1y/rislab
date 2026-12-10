@@ -1679,16 +1679,18 @@
     "office":"",
     "fleetNo": "",
     "image": "img/bus/nangoku_.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+  },"00000004436593": {
+    "plateNo": "773",
+    "model": "PKG-LV234N2",
     "office":"",
-    "fleetNo": ""
-  },"": {
-    "plateNo": "",
-    "model": "",
+    "fleetNo": "南国交通",
+    "image": "img/bus/nangoku_lv234.png"
+  },"00000004078728": {
+    "plateNo": "921",
+    "model": "KC-HU3KMCA",
     "office":"",
-    "fleetNo": ""
+    "fleetNo": "南国交通",
+    "image": "img/bus/nangoku_hu.png"
   },"": {
     "plateNo": "",
     "model": "",
