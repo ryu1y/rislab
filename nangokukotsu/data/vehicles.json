@@ -957,18 +957,18 @@
     "office":"",
     "fleetNo": "立川バス",
     "image": "img/bus/kakou_.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+  },"00000013424215": {
+    "plateNo": "2032",
+    "model": "KL-JP252NAN改",
     "office":"",
-    "fleetNo": "",
-    "image": "img/bus/kakou_.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+    "fleetNo": "関東バス",
+    "image": "img/bus/kakou_nishikokouki.png"
+  },"00000014223440": {
+    "plateNo": "1734",
+    "model": "KL-UA272KAM",
     "office":"",
-    "fleetNo": "",
-    "image": "img/bus/kakou_.png"
+    "fleetNo": "西武バス",
+    "image": "img/bus/kakou_7eseibu.png"
   },"": {
     "plateNo": "",
     "model": "",
@@ -1691,16 +1691,18 @@
     "office":"",
     "fleetNo": "南国交通",
     "image": "img/bus/nangoku_hu.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+  },"00000005495685": {
+    "plateNo": "1774",
+    "model": "KL-MP35JM",
     "office":"",
-    "fleetNo": ""
-  },"": {
-    "plateNo": "",
-    "model": "",
+    "fleetNo": "江ノ電バス",
+    "image": "img/bus/nangoku_mp37.png"
+  },"00000023164992": {
+    "plateNo": "2193",
+    "model": "PJ-LV234N1",
     "office":"",
-    "fleetNo": ""
+    "fleetNo": "神奈川中央交通",
+    "image": "img/bus/nangoku_lv234.png"
   },"": {
     "plateNo": "",
     "model": "",
