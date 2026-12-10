@@ -137,7 +137,7 @@ async function loadBusStops(){
 
     try{
 
-        const response = await fetch("stop.php");
+        const response = await fetch("data/bus_stop.csv?time=" + Date.now());
 
         const csv = await response.text();
 
@@ -149,9 +149,9 @@ async function loadBusStops(){
 
             if(cols.length<4) continue;
 
-            const stopId=cols[0];
+            const stopName=cols[0].trim();
 
-            const stopName=cols[1];
+            const stopId=(cols[1] || "").trim();
 
             const lat=parseFloat(cols[2]);
 
@@ -249,7 +249,7 @@ async function loadBusData(){
 
     try{
 
-        const response=await fetch("bus.php?time=" + Date.now());
+        const response=await fetch("data/latlon.csv?time=" + Date.now());
 
         const csv=await response.text();
 
