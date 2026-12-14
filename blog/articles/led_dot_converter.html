@@ -7,921 +7,512 @@
 <title>LED Dot Studio</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
-
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#f8fafd;
- color:#202124;
- font-family:Roboto,"Noto Sans JP",sans-serif;
-}
-header{
- height:68px;background:white;border-bottom:1px solid #e3e7ed;
- display:flex;align-items:center;padding:0 25px;gap:13px;
- position:sticky;top:0;z-index:5;
-}
-.logo{
- width:40px;height:40px;border-radius:12px;
- background:#e8f0fe;color:#1967d2;
- display:grid;place-items:center;font-size:24px;
-}
-header strong{font-size:19px;font-weight:600}
-header small{margin-left:auto;color:#5f6368}
-main{max-width:1250px;margin:28px auto;padding:0 18px 50px}
-h1{font-size:27px;font-weight:500;margin:0 0 8px}
-h2{font-size:17px;margin:0 0 8px}
-h3{font-size:14px;margin:0 0 8px}
-p{font-size:13px;color:#5f6368;line-height:1.7}
-.layout{
- display:grid;grid-template-columns:1fr 1fr;
- gap:18px;margin-top:22px
-}
-.card{
- background:white;border:1px solid #e3e7ed;
- border-radius:20px;padding:20px;
- box-shadow:0 1px 3px #00000008;
- min-width:0;
-}
+body{margin:0;background:#f8fafd;color:#202124;font-family:Roboto,"Noto Sans JP",sans-serif}
+header{height:65px;background:white;border-bottom:1px solid #ddd;display:flex;align-items:center;padding:0 22px;gap:12px;position:sticky;top:0;z-index:5}
+.logo{background:#e8f0fe;color:#1967d2;padding:10px;border-radius:12px;font-size:22px}
+header strong{font-size:19px}
+header small{margin-left:auto;color:#777}
+main{max-width:1250px;margin:25px auto;padding:0 16px 50px}
+h1{font-size:26px;font-weight:500}
+h2{font-size:17px;margin:0 0 12px}
+h3{font-size:14px}
+p,.help{font-size:12px;color:#666;line-height:1.8}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:white;border:1px solid #e1e5eb;border-radius:18px;padding:19px;min-width:0}
 .wide{grid-column:1/-1}
-.pill{
- background:#e8f0fe;color:#1967d2;
- border-radius:20px;padding:5px 11px;font-size:11px
-}
-.cardhead{
- display:flex;align-items:center;
- justify-content:space-between;margin-bottom:10px
-}
-.upload{
- display:block;text-align:center;padding:24px;
- border:2px dashed #aeb8c5;border-radius:14px;
- background:#fbfcff;cursor:pointer;
-}
-.upload:hover{background:#f1f6ff;border-color:#4285f4}
-.upload strong{display:block;margin-bottom:6px}
-.upload span{font-size:12px;color:#5f6368}
+.upload{display:block;padding:22px;text-align:center;border:2px dashed #aab5c4;border-radius:13px;cursor:pointer;background:#fbfcff}
+.upload:hover{border-color:#1967d2}
 input[type=file]{display:none}
-.canvaswrap{
- overflow:auto;background:#111827;
- border-radius:12px;margin-top:14px;
- max-height:430px;
-}
-canvas{display:block;max-width:100%;height:auto}
-#photo{cursor:crosshair}
-#result{image-rendering:pixelated;cursor:crosshair;margin:auto}
-button,select,input[type=number]{
- font:500 13px Roboto,"Noto Sans JP",sans-serif;
-}
-button{
- border:0;border-radius:22px;padding:10px 17px;
- min-height:39px;cursor:pointer;
- background:#f1f3f4;color:#202124;
-}
+select,button{font:inherit}
+select{padding:10px;border:1px solid #ccc;border-radius:9px;background:white;width:100%}
+button{border:0;border-radius:22px;padding:10px 16px;background:#f1f3f4;cursor:pointer;font-size:13px}
 button:hover{filter:brightness(.96)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .primary{background:#0b57d0;color:white}
 .tonal{background:#d3e3fd;color:#0842a0}
-.outline{background:white;border:1px solid #dadce0}
-.danger{background:#fce8e6;color:#b3261e}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.fields{
- display:grid;grid-template-columns:1fr 1fr;
- gap:14px;margin-top:15px
-}
-.field label{
- display:block;font-size:12px;
- color:#5f6368;margin-bottom:7px
-}
-select{
- width:100%;padding:11px;
- border:1px solid #c4c7c5;border-radius:9px;
- background:white;color:#202124;
-}
-input[type=range]{width:100%;accent-color:#0b57d0}
-.rangeval{float:right;color:#1967d2;font-weight:bold}
-.status{font-size:12px;color:#1967d2;margin-top:12px;line-height:1.7}
-.steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
-.step{
- padding:6px 10px;background:#f1f3f4;
- border-radius:20px;color:#5f6368;font-size:11px
-}
+.outline{border:1px solid #dadce0;background:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.canvaswrap{background:#101820;border-radius:12px;overflow:auto;margin-top:13px;max-height:440px}
+canvas{display:block;max-width:100%;height:auto}
+#photo{cursor:crosshair}
+#result{image-rendering:pixelated;margin:auto;cursor:crosshair}
+.steps{display:flex;gap:5px;flex-wrap:wrap;margin-top:12px}
+.step{background:#eee;padding:6px 10px;border-radius:20px;font-size:11px}
 .step.active{background:#d3e3fd;color:#0842a0}
-.trainbox{
- background:#f8fafd;border:1px solid #d2e3fc;
- padding:15px;border-radius:14px;margin-top:14px
-}
-.stats{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
-.stat{
- flex:1;min-width:100px;background:white;
- padding:12px;border-radius:12px;
-}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{font-size:12px;color:#666;display:block;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:#1967d2}
+input[type=checkbox]{accent-color:#1967d2}
+.rangevalue{float:right;color:#1967d2}
+.status{font-size:12px;color:#1967d2;margin-top:12px;line-height:1.7}
+.divider{border-top:1px solid #eee;margin-top:18px;padding-top:18px}
+.stats{display:flex;gap:8px;margin:12px 0}
+.stat{background:#f5f7fa;border-radius:12px;padding:12px;flex:1}
 .stat strong{display:block;font-size:22px;color:#1967d2}
-.stat span{font-size:11px;color:#5f6368}
-.check{font-size:12px;color:#444;display:flex;gap:8px;margin-top:14px}
-.check input{accent-color:#0b57d0}
-.metrics{font-size:12px;color:#5f6368;margin-top:12px}
-.divider{border-top:1px solid #e8eaed;margin-top:18px;padding-top:18px}
-@media(max-width:800px){
- .layout{grid-template-columns:1fr}
- .wide{grid-column:auto}
-}
-@media(max-width:500px){
- main{padding:0 12px}
- .card{padding:15px}
- .fields{grid-template-columns:1fr}
- header{padding:0 14px}
- header small{display:none}
-}
+.stat span{font-size:11px;color:#666}
+.check{display:flex;gap:8px;margin-top:12px;font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(max-width:450px){.fields{grid-template-columns:1fr}header small{display:none}}
 </style>
 </head>
 <body>
-
 <header>
  <div class="logo">▦</div>
  <strong>LED Dot Studio</strong>
  <small>Bus LED Converter</small>
 </header>
-
 <main>
 <h1>バス前面LED幕 ドット変換</h1>
-<p>写真を読み込み、LEDの発光点を1ドットずつ抽出します。手動修正した内容を学習させることもできます。</p>
+<p>発光点の検出と消灯部分の格子推定を組み合わせて、LED表示を1点ずつ読み取ります。</p>
 
 <div class="layout">
-
-<!-- 写真 -->
 <section class="card">
- <div class="cardhead">
-  <h2>① 写真の読み込み</h2>
-  <span class="pill">IMAGE</span>
- </div>
- <p>LED表示部分の四隅を左上・右上・右下・左下の順番でクリックしてください。</p>
-
- <label class="upload" for="file">
-  <strong>写真を選択</strong>
-  <span>JPG / PNG / BMP / WEBP</span>
- </label>
- <input id="file" type="file" accept="image/*">
-
- <div class="steps">
-  <span class="step active" id="s1">① 左上</span>
-  <span class="step" id="s2">② 右上</span>
-  <span class="step" id="s3">③ 右下</span>
-  <span class="step" id="s4">④ 左下</span>
- </div>
-
- <div class="canvaswrap">
-  <canvas id="photo"></canvas>
- </div>
-
- <div class="actions">
-  <button class="outline" id="undoCorner">戻す</button>
-  <button class="outline" id="clearCorner">クリア</button>
- </div>
- <div class="status" id="photoStatus">写真を選択してください。</div>
+<h2>① 写真の読み込み</h2>
+<label class="upload" for="file">
+<strong>写真を選択</strong><br><small>JPG / PNG / BMP / WEBP</small>
+</label>
+<input type="file" id="file" accept="image/*">
+<p>LED表示部分の四隅を左上・右上・右下・左下の順にクリックしてください。点をドラッグして位置を修正できます。</p>
+<div class="steps">
+<span class="step active" id="s0">① 左上</span>
+<span class="step" id="s1">② 右上</span>
+<span class="step" id="s2">③ 右下</span>
+<span class="step" id="s3">④ 左下</span>
+</div>
+<div class="canvaswrap"><canvas id="photo"></canvas></div>
+<div class="actions">
+<button class="outline" id="undoCorner">戻す</button>
+<button class="outline" id="clearCorner">四隅クリア</button>
+</div>
+<div class="status" id="photoStatus">写真を読み込んでください。</div>
 </section>
 
-<!-- 設定 -->
 <section class="card">
- <div class="cardhead">
-  <h2>② 解析設定</h2>
-  <span class="pill">SETTINGS</span>
- </div>
-
- <div class="fields">
-  <div class="field">
-   <label>出力サイズ</label>
-   <select id="width">
-    <option value="168">168 × 40</option>
-    <option value="192" selected>192 × 40</option>
-   </select>
-  </div>
-  <div class="field">
-   <label>出力カラー</label>
-   <select id="mode">
-    <option value="color">フルカラー</option>
-    <option value="white">白色</option>
-    <option value="amber">オレンジ</option>
-   </select>
-  </div>
-  <div class="field">
-   <label>点灯しきい値 <span class="rangeval" id="tv">65</span></label>
-   <input id="threshold" type="range" min="5" max="240" value="65">
-  </div>
-  <div class="field">
-   <label>反射抑制 <span class="rangeval" id="rv">25</span></label>
-   <input id="reflection" type="range" min="0" max="100" value="25">
-  </div>
- </div>
-
- <label class="check">
-  <input id="glare" type="checkbox" checked>
-  広い反射を抑制する
- </label>
-
- <label class="check">
-  <input id="useLearn" type="checkbox" checked>
-  学習データを使用する
- </label>
-
- <div class="actions">
-  <button class="primary" id="convert" disabled>自動ドット解析</button>
-  <button class="tonal" id="relearn" disabled>学習して再解析</button>
- </div>
-
- <div class="status" id="analysisStatus">写真の四隅を指定してください。</div>
-
- <div class="divider">
-  <h2>③ 学習モード</h2>
-  <p>自動解析で間違っているドットをクリックして修正してください。その修正を学習データとして保存します。</p>
-
-  <div class="trainbox">
-   <h3>学習データの状況</h3>
-   <div class="stats">
-    <div class="stat">
-     <strong id="onCount">0</strong>
-     <span>点灯サンプル</span>
-    </div>
-    <div class="stat">
-     <strong id="offCount">0</strong>
-     <span>消灯サンプル</span>
-    </div>
-    <div class="stat">
-     <strong id="totalCount">0</strong>
-     <span>合計</span>
-    </div>
-   </div>
-   <div class="actions">
-    <button class="primary" id="learn" disabled>修正を学習</button>
-    <button class="outline" id="clearLearn">学習データ削除</button>
-   </div>
-  </div>
-  <div class="status" id="learnStatus">手動修正後に学習できます。</div>
- </div>
+<h2>② 解析設定</h2>
+<div class="fields">
+<div class="field"><label>出力サイズ</label>
+<select id="width"><option value="168">168 × 40</option><option value="192" selected>192 × 40</option></select></div>
+<div class="field"><label>カラー</label>
+<select id="mode"><option value="color">フルカラー</option><option value="white">白色</option><option value="amber">オレンジ</option></select></div>
+<div class="field"><label>発光判定しきい値 <span class="rangevalue" id="tv">55</span></label>
+<input id="threshold" type="range" min="5" max="220" value="55"></div>
+<div class="field"><label>反射抑制 <span class="rangevalue" id="rv">35</span></label>
+<input id="reflection" type="range" min="0" max="100" value="35"></div>
+<div class="field"><label>格子検出の細かさ</label>
+<select id="precision"><option value="2">標準</option><option value="3" selected>高精度</option><option value="4">最高精度</option></select></div>
+<div class="field"><label>点の大きさ</label>
+<select id="dotSize"><option value="1">小さめ</option><option value="2" selected>標準</option><option value="3">大きめ</option></select></div>
+</div>
+<label class="check"><input type="checkbox" id="glare" checked>広い反射・白飛びを抑制する</label>
+<label class="check"><input type="checkbox" id="learning" checked>保存した学習データを使う</label>
+<div class="actions">
+<button class="primary" id="analyze" disabled>発光点＋格子を自動解析</button>
+<button class="tonal" id="reanalyze" disabled>学習データで再解析</button>
+</div>
+<div class="status" id="analysisStatus">四隅を指定してください。</div>
+<div class="divider">
+<h2>③ 学習モード</h2>
+<p>解析結果の間違ったドットをクリックして修正し、「修正を学習」を押してください。次回の解析で似た発光パターンを参考にします。</p>
+<div class="stats">
+<div class="stat"><strong id="onCount">0</strong><span>点灯サンプル</span></div>
+<div class="stat"><strong id="offCount">0</strong><span>消灯サンプル</span></div>
+<div class="stat"><strong id="totalCount">0</strong><span>合計</span></div>
+</div>
+<div class="actions">
+<button class="primary" id="learn" disabled>修正を学習</button>
+<button class="outline" id="clearLearn">学習データ削除</button>
+</div>
+<div class="status" id="learnStatus">手動修正した点を学習できます。</div>
+</div>
 </section>
 
-<!-- 結果 -->
 <section class="card wide">
- <div class="cardhead">
-  <h2>④ ドット編集</h2>
-  <span class="pill" id="dimensions">192 × 40</span>
- </div>
- <p>各ドットをクリックすると点灯・消灯を切り替えられます。</p>
-
- <div class="canvaswrap">
-  <canvas id="result" width="960" height="200"></canvas>
- </div>
-
- <div class="metrics" id="count">解析前</div>
-
- <div class="actions">
-  <button class="outline" id="allOn">全点灯</button>
-  <button class="outline" id="allOff">全消灯</button>
-  <button class="outline" id="invert">反転</button>
-  <button class="outline" id="undoEdit">1つ戻す</button>
- </div>
-
- <div class="divider">
-  <h2>⑤ 画像保存</h2>
-  <p>格子線なし、実際のドット数で画像を書き出します。</p>
-  <div class="actions">
-   <button class="primary" id="png" disabled>PNG保存</button>
-   <button class="primary" id="bmp" disabled>BMP保存</button>
-   <button class="primary" id="jpg" disabled>JPEG保存</button>
-  </div>
-  <div class="status" id="saveStatus"></div>
- </div>
+<h2>④ 検出結果・ドット編集</h2>
+<p>緑色の円が検出した発光点、青色の線が推定した格子です。結果のドットをクリックすると点灯・消灯を切り替えられます。</p>
+<div class="canvaswrap"><canvas id="result"></canvas></div>
+<div class="status" id="count">解析前</div>
+<div class="actions">
+<button id="allOn">全点灯</button><button id="allOff">全消灯</button>
+<button id="invert">反転</button><button id="undoEdit">1つ戻す</button>
+<button id="gridToggle" class="tonal">格子表示 ON</button>
+</div>
+<div class="divider">
+<h2>⑤ 保存</h2>
+<div class="actions">
+<button class="primary" id="png" disabled>PNG保存</button>
+<button class="primary" id="bmp" disabled>BMP保存</button>
+<button class="primary" id="jpg" disabled>JPEG保存</button>
+</div>
+<div class="status" id="saveStatus"></div>
+</div>
 </section>
-
 </div>
 </main>
 
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const H=40;
-const photo=$('photo');
-const pc=photo.getContext('2d',{willReadFrequently:true});
-const raw=document.createElement('canvas');
-const rawc=raw.getContext('2d',{willReadFrequently:true});
-const result=$('result');
-const rc=result.getContext('2d');
+const H=40, STORAGE='led-dot-learning-v2';
+const photo=$('photo'), pc=photo.getContext('2d',{willReadFrequently:true});
+const result=$('result'), rc=result.getContext('2d');
+const source=document.createElement('canvas');
+const sc=source.getContext('2d',{willReadFrequently:true});
+const work=document.createElement('canvas');
+const wc=work.getContext('2d',{willReadFrequently:true});
 
-let img=null;
-let corners=[];
-let W=192;
-let dots=[];
-let rgb=[];
-let features=[];
-let originalDots=[];
-let filename='led';
-let history=[];
+let img=null, corners=[], W=192, dots=[], colors=[], features=[];
+let original=[], history=[], filename='led', showGrid=true;
+let gridConfidence={x:0,y:0}, training=[];
+try{training=JSON.parse(localStorage.getItem(STORAGE)||'[]')}catch(e){}
 
-const STORAGE='bus-led-learning-v1';
-let training=loadTraining();
-
-function loadTraining(){
- try{return JSON.parse(localStorage.getItem(STORAGE)||'[]')}
- catch(e){return []}
+function stats(){
+ const n=training.filter(t=>t.y===1).length;
+ $('onCount').textContent=n;
+ $('offCount').textContent=training.length-n;
+ $('totalCount').textContent=training.length;
 }
+stats();
 
 function saveTraining(){
  try{
+  if(training.length>15000)training=training.slice(-15000);
   localStorage.setItem(STORAGE,JSON.stringify(training));
-  updateStats();
- }catch(e){
-  alert('学習データを保存できません。データ量を減らしてください。');
- }
+  stats();
+ }catch(e){alert('学習データを保存できませんでした');}
 }
 
-function updateStats(){
- const on=training.filter(t=>t.y===1).length;
- $('onCount').textContent=on;
- $('offCount').textContent=training.length-on;
- $('totalCount').textContent=training.length;
-}
-updateStats();
-
-// 画像読み込み
-function loadImage(file){
- if(!file)return;
- if(!file.type.startsWith('image/')){
-  alert('画像ファイルを選択してください');
-  return;
- }
- const im=new Image();
+$('file').onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
  const url=URL.createObjectURL(file);
-
+ const im=new Image();
  im.onload=()=>{
-  img=im;
-  filename=file.name.replace(/\.[^.]+$/,'');
-  photo.width=raw.width=im.naturalWidth;
-  photo.height=raw.height=im.naturalHeight;
-  rawc.drawImage(im,0,0);
-  corners=[];
-  drawPhoto();
-  updateSteps();
-  $('convert').disabled=true;
-  $('relearn').disabled=true;
+  img=im;filename=file.name.replace(/\.[^.]+$/,'');
+  source.width=im.naturalWidth;source.height=im.naturalHeight;
+  photo.width=im.naturalWidth;photo.height=im.naturalHeight;
+  sc.drawImage(im,0,0);
+  corners=[];drawPhoto();steps();
   $('photoStatus').textContent='四隅を指定してください。';
+  $('analysisStatus').textContent='四隅を指定してください。';
+  $('analyze').disabled=true;
   URL.revokeObjectURL(url);
  };
  im.onerror=()=>alert('画像を読み込めませんでした');
  im.src=url;
-}
+};
 
-$('file').onchange=e=>loadImage(e.target.files[0]);
-
-// 写真描画
 function drawPhoto(){
- if(!img)return;
  pc.clearRect(0,0,photo.width,photo.height);
- pc.drawImage(raw,0,0);
-
+ if(img)pc.drawImage(img,0,0);
  if(corners.length>1){
-  pc.beginPath();
-  pc.moveTo(corners[0].x,corners[0].y);
+  pc.beginPath();pc.moveTo(corners[0].x,corners[0].y);
   corners.slice(1).forEach(p=>pc.lineTo(p.x,p.y));
   if(corners.length===4)pc.closePath();
-  pc.strokeStyle='#4285f4';
-  pc.lineWidth=Math.max(2,photo.width/500);
-  pc.stroke();
+  pc.strokeStyle='#4285f4';pc.lineWidth=Math.max(2,photo.width/500);pc.stroke();
  }
-
  corners.forEach((p,i)=>{
-  pc.beginPath();
-  pc.arc(p.x,p.y,Math.max(6,photo.width/100),0,Math.PI*2);
-  pc.fillStyle=['#ea4335','#fbbc04','#34a853','#4285f4'][i];
-  pc.fill();
-  pc.fillStyle='white';
-  pc.font='bold 16px sans-serif';
-  pc.fillText(i+1,p.x+8,p.y-8);
+  pc.beginPath();pc.arc(p.x,p.y,Math.max(7,photo.width/100),0,Math.PI*2);
+  pc.fillStyle=['#ea4335','#fbbc04','#34a853','#4285f4'][i];pc.fill();
  });
 }
-
-function updateSteps(){
- for(let i=1;i<=4;i++){
-  $('s'+i).classList.toggle('active',i===corners.length+1);
- }
- $('convert').disabled=corners.length!==4;
+function steps(){
+ for(let i=0;i<4;i++)$('s'+i).classList.toggle('active',i===corners.length);
+ $('analyze').disabled=corners.length!==4;
 }
-
-function getPointer(e){
+function pointer(e){
  const r=photo.getBoundingClientRect();
- return {
-  x:(e.clientX-r.left)*photo.width/r.width,
-  y:(e.clientY-r.top)*photo.height/r.height
- };
+ return {x:(e.clientX-r.left)*photo.width/r.width,y:(e.clientY-r.top)*photo.height/r.height};
 }
-
 let dragging=-1;
-
-photo.addEventListener('pointerdown',e=>{
+photo.onpointerdown=e=>{
  if(!img)return;
- const p=getPointer(e);
- let nearest=-1;
- let min=Infinity;
-
- corners.forEach((q,i)=>{
-  const d=Math.hypot(q.x-p.x,q.y-p.y);
-  if(d<Math.max(15,photo.width/40)&&d<min){
-   nearest=i;min=d;
-  }
- });
-
- if(nearest>=0){
-  dragging=nearest;
-  photo.setPointerCapture(e.pointerId);
- }else if(corners.length<4){
-  corners.push(p);
-  drawPhoto();
-  updateSteps();
-  $('photoStatus').textContent=`四隅 ${corners.length}/4`;
- }
-});
-
-photo.addEventListener('pointermove',e=>{
- if(dragging>=0){
-  corners[dragging]=getPointer(e);
-  drawPhoto();
- }
-});
-
-photo.addEventListener('pointerup',()=>{
- dragging=-1;
-});
-
-$('undoCorner').onclick=()=>{
- corners.pop();drawPhoto();updateSteps();
+ const p=pointer(e);let nearest=-1,dist=Infinity;
+ corners.forEach((q,i)=>{const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<Math.max(18,photo.width/35)&&d<dist){nearest=i;dist=d;}});
+ if(nearest>=0){dragging=nearest;photo.setPointerCapture(e.pointerId);}
+ else if(corners.length<4){corners.push(p);drawPhoto();steps();}
 };
+photo.onpointermove=e=>{if(dragging>=0){corners[dragging]=pointer(e);drawPhoto();}};
+photo.onpointerup=()=>{dragging=-1;};
+$('undoCorner').onclick=()=>{corners.pop();drawPhoto();steps();};
+$('clearCorner').onclick=()=>{corners=[];drawPhoto();steps();};
 
-$('clearCorner').onclick=()=>{
- corners=[];drawPhoto();updateSteps();
-};
-
-// 透視変換
+// 四隅から射影変換行列を求める
 function homography(src,dst){
  let a=[];
  for(let i=0;i<4;i++){
-  const x=dst[i].x,y=dst[i].y;
-  const u=src[i].x,v=src[i].y;
-  a.push(
-   [x,y,1,0,0,0,-u*x,-u*y,u],
-   [0,0,0,x,y,1,-v*x,-v*y,v]
-  );
+  const {x,y}=dst[i],{x:u,y:v}=src[i];
+  a.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v]);
  }
-
  for(let i=0;i<8;i++){
-  let m=i;
-  for(let j=i+1;j<8;j++){
-   if(Math.abs(a[j][i])>Math.abs(a[m][i]))m=j;
-  }
+  let m=i;for(let j=i+1;j<8;j++)if(Math.abs(a[j][i])>Math.abs(a[m][i]))m=j;
   [a[i],a[m]]=[a[m],a[i]];
-  const d=a[i][i];
-  if(Math.abs(d)<1e-10)return null;
-
+  const d=a[i][i];if(Math.abs(d)<1e-10)return null;
   for(let k=i;k<9;k++)a[i][k]/=d;
-
-  for(let j=0;j<8;j++){
-   if(j===i)continue;
-   const f=a[j][i];
-   for(let k=i;k<9;k++)a[j][k]-=f*a[i][k];
-  }
+  for(let j=0;j<8;j++)if(j!==i){const f=a[j][i];for(let k=i;k<9;k++)a[j][k]-=f*a[i][k];}
  }
  return a.map(r=>r[8]);
 }
-
 function project(h,x,y){
  const d=h[6]*x+h[7]*y+1;
- return {
-  x:(h[0]*x+h[1]*y+h[2])/d,
-  y:(h[3]*x+h[4]*y+h[5])/d
- };
+ return {x:(h[0]*x+h[1]*y+h[2])/d,y:(h[3]*x+h[4]*y+h[5])/d};
 }
 
-// 画像補間
-function sample(data,x,y){
- x=Math.max(0,Math.min(raw.width-1,x));
- y=Math.max(0,Math.min(raw.height-1,y));
-
- const x0=Math.floor(x),y0=Math.floor(y);
- const x1=Math.min(raw.width-1,x0+1);
- const y1=Math.min(raw.height-1,y0+1);
- const fx=x-x0,fy=y-y0;
- const c=[];
-
- for(let k=0;k<3;k++){
-  const a=data[(y0*raw.width+x0)*4+k]*(1-fx)
-    +data[(y0*raw.width+x1)*4+k]*fx;
-  const b=data[(y1*raw.width+x0)*4+k]*(1-fx)
-    +data[(y1*raw.width+x1)*4+k]*fx;
-  c[k]=a*(1-fy)+b*fy;
- }
- return c;
-}
-
-// LEDセルの特徴量
-function getFeature(data,x,y,h){
- const arr=[];
-
- for(let sy=0;sy<5;sy++){
-  for(let sx=0;sx<5;sx++){
-   const p=project(h,x+(sx+.5)/5,y+(sy+.5)/5);
-   const c=sample(data,p.x,p.y);
-   const lum=.2126*c[0]+.7152*c[1]+.0722*c[2];
-   arr.push({c,lum});
-  }
- }
-
- arr.sort((a,b)=>a.lum-b.lum);
-
- const low=arr[3];
- const mid=arr[12];
- const high=arr[24];
- const avg=arr.reduce((s,v)=>s+v.lum,0)/25;
-
- const max=Math.max(...high.c);
- const min=Math.min(...high.c);
- const saturation=max?((max-min)/max)*255:0;
-
- return {
-  f:[
-   high.lum,
-   high.lum-mid.lum,
-   avg,
-   saturation,
-   high.c[0]-high.c[1],
-   high.c[2]-high.c[1]
-  ],
-  color:high.c.map(Math.round)
- };
-}
-
-// 学習分類
-function classify(f){
- const on=training.filter(t=>t.y===1);
- const off=training.filter(t=>t.y===0);
-
- if(!on.length||!off.length)return null;
-
- const scale=[70,45,55,65,65,65];
-
- function distance(a,b){
-  let sum=0;
-  for(let i=0;i<a.length;i++){
-   sum+=((a[i]-b[i])/scale[i])**2;
-  }
-  return Math.sqrt(sum/a.length);
- }
-
- // 最近傍の学習例を比較
- let bestOn=Infinity,bestOff=Infinity;
-
- for(const t of on){
-  bestOn=Math.min(bestOn,distance(f,t.f));
- }
- for(const t of off){
-  bestOff=Math.min(bestOff,distance(f,t.f));
- }
-
- return bestOn<bestOff?1:0;
-}
-
-// 解析
-function analyze(useLearning){
- if(corners.length!==4)return;
-
- W=+$('width').value;
-
+// 補間を使って斜めの写真を正面画像に展開
+function rectify(){
+ const scale=8;
+ work.width=W*scale;work.height=H*scale;
  const h=homography(corners,[
-  {x:0,y:0},{x:W,y:0},
-  {x:W,y:H},{x:0,y:H}
+  {x:0,y:0},{x:W,y:0},{x:W,y:H},{x:0,y:H}
  ]);
-
- if(!h){
-  alert('四隅の指定を確認してください');
-  return;
+ if(!h)return false;
+ const out=wc.createImageData(work.width,work.height);
+ const src=sc.getImageData(0,0,source.width,source.height).data;
+ for(let y=0;y<work.height;y++){
+  for(let x=0;x<work.width;x++){
+   const p=project(h,(x+.5)/scale,(y+.5)/scale);
+   const sx=Math.max(0,Math.min(source.width-1,p.x));
+   const sy=Math.max(0,Math.min(source.height-1,p.y));
+   const x0=Math.floor(sx),y0=Math.floor(sy);
+   const x1=Math.min(source.width-1,x0+1),y1=Math.min(source.height-1,y0+1);
+   const fx=sx-x0,fy=sy-y0;
+   const i=(y*work.width+x)*4;
+   for(let k=0;k<3;k++){
+    const a=src[(y0*source.width+x0)*4+k]*(1-fx)+src[(y0*source.width+x1)*4+k]*fx;
+    const b=src[(y1*source.width+x0)*4+k]*(1-fx)+src[(y1*source.width+x1)*4+k]*fx;
+    out.data[i+k]=a*(1-fy)+b*fy;
+   }
+   out.data[i+3]=255;
+  }
  }
+ wc.putImageData(out,0,0);
+ return true;
+}
 
- const data=rawc.getImageData(
-  0,0,raw.width,raw.height
- ).data;
+function luminance(d,i){
+ return .2126*d[i]+.7152*d[i+1]+.0722*d[i+2];
+}
 
+// 発光点候補の明るさを横・縦方向に投影
+function projections(data){
+ const pw=work.width,ph=work.height;
+ const px=new Float64Array(pw),py=new Float64Array(ph);
+ for(let y=0;y<ph;y++)for(let x=0;x<pw;x++){
+  const i=(y*pw+x)*4,L=luminance(data,i);
+  px[x]+=L;py[y]+=L;
+ }
+ return {px,py};
+}
+
+// 投影の周期性からドットピッチを推定
+function estimatePitch(proj,count){
+ const n=proj.length,expected=n/count;
+ const smooth=new Float64Array(n);
+ for(let i=2;i<n-2;i++)smooth[i]=(proj[i-2]+2*proj[i-1]+3*proj[i]+2*proj[i+1]+proj[i+2])/9;
+ const mean=smooth.reduce((a,b)=>a+b,0)/n;
+ for(let i=0;i<n;i++)smooth[i]-=mean;
+ let best=expected,bestScore=-Infinity;
+ for(let p=Math.max(2,Math.floor(expected*.65));p<=Math.ceil(expected*1.35);p++){
+  let score=0;
+  for(let i=0;i<n-p;i++)score+=smooth[i]*smooth[i+p];
+  if(score>bestScore){bestScore=score;best=p;}
+ }
+ return {pitch:best,confidence:bestScore};
+}
+
+// 各LEDセル内で発光点のピークを探す
+function detectCell(data,x,y,pitchX,pitchY){
+ const scale=8,pw=work.width;
+ const cx=(x+.5)*scale,cy=(y+.5)*scale;
+ const radiusX=Math.max(1,Math.floor(Math.min(scale*.42,pitchX*.28)));
+ const radiusY=Math.max(1,Math.floor(Math.min(scale*.42,pitchY*.28)));
+ let maxL=-1, sum=0, count=0, best=[0,0,0];
+ let surrounding=0,surCount=0;
+
+ for(let dy=-radiusY;dy<=radiusY;dy++){
+  for(let dx=-radiusX;dx<=radiusX;dx++){
+   const xx=Math.max(0,Math.min(work.width-1,Math.round(cx+dx)));
+   const yy=Math.max(0,Math.min(work.height-1,Math.round(cy+dy)));
+   const i=(yy*pw+xx)*4,L=luminance(data,i);
+   sum+=L;count++;
+   if(L>maxL){maxL=L;best=[data[i],data[i+1],data[i+2]];}
+  }
+ }
+ // セル外周の明るさを背景推定に使う
+ for(let dy=-4;dy<=4;dy+=2)for(let dx=-4;dx<=4;dx+=2){
+  if(Math.abs(dx)<2&&Math.abs(dy)<2)continue;
+  const xx=Math.max(0,Math.min(work.width-1,Math.round(cx+dx*scale/4)));
+  const yy=Math.max(0,Math.min(work.height-1,Math.round(cy+dy*scale/4)));
+  surrounding+=luminance(data,(yy*pw+xx)*4);surCount++;
+ }
+ const avg=sum/count,bg=surrounding/surCount;
+ const contrast=Math.max(0,maxL-bg);
+ const sat=(Math.max(...best)-Math.min(...best))/Math.max(1,Math.max(...best));
+ return {f:[maxL,contrast,avg,sat,best[0]-best[1],best[2]-best[1]],color:best.map(Math.round)};
+}
+
+// 近い教師データによる分類
+function classify(f){
+ if(!training.length)return null;
+ const scale=[65,45,55,.6,65,65];
+ let best=Infinity,label=null;
+ for(const t of training){
+  let d=0;
+  for(let k=0;k<f.length;k++)d+=((f[k]-t.f[k])/scale[k])**2;
+  if(d<best){best=d;label=t.y;}
+ }
+ return best<5?label:null;
+}
+
+function analyze(useLearn){
+ if(corners.length!==4)return;
+ W=+$('width').value;
+ if(!rectify()){alert('四隅の位置を確認してください');return;}
+ const data=wc.getImageData(0,0,work.width,work.height).data;
+ const {px,py}=projections(data);
+ const gx=estimatePitch(px,W),gy=estimatePitch(py,H);
+ gridConfidence={x:gx.confidence,y:gy.confidence};
  const threshold=+$('threshold').value;
  const reflection=+$('reflection').value;
  const glare=$('glare').checked;
+ const scale=8;
+ const pitchX=work.width/W,pitchY=work.height/H;
 
- dots=[];
- rgb=[];
- features=[];
- history=[];
-
- for(let y=0;y<H;y++){
-  for(let x=0;x<W;x++){
-   const q=getFeature(data,x,y,h);
-   const f=q.f;
-
-   features.push(f);
-   rgb.push(q.color);
-
-   let on=f[0]>=threshold?1:0;
-
-   if(glare&&reflection>0){
-    if(f[1]<reflection*.55&&f[2]<threshold+reflection){
-     on=0;
-    }
-   }
-
-   if(useLearning&&$('useLearn').checked){
-    const learned=classify(f);
-    if(learned!==null)on=learned;
-   }
-
-   dots.push(on);
+ dots=[];colors=[];features=[];history=[];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const q=detectCell(data,x,y,pitchX,pitchY);
+  const f=q.f;
+  features.push(f);colors.push(q.color);
+  const localThreshold=threshold+(glare?reflection*.12:0);
+  let on=(f[0]>=localThreshold && f[1]>=reflection*.35)?1:0;
+  // 白飛びした広い反射は周囲との差が小さいため抑制
+  if(glare&&f[0]>235&&f[1]<reflection*.7)on=0;
+  if(useLearn&&$('learning').checked){
+   const learned=classify(f);
+   if(learned!==null)on=learned;
   }
+  dots.push(on);
  }
-
- originalDots=[...dots];
-
+ original=[...dots];
  render();
-
- $('relearn').disabled=false;
- $('learn').disabled=false;
- $('png').disabled=false;
- $('bmp').disabled=false;
- $('jpg').disabled=false;
-
- $('dimensions').textContent=`${W} × 40`;
+ $('reanalyze').disabled=false;$('learn').disabled=false;
+ $('png').disabled=false;$('bmp').disabled=false;$('jpg').disabled=false;
  $('analysisStatus').textContent=
-  `解析完了：${W}×40 / ${dots.filter(Boolean).length}点灯`;
+  `解析完了：${W}×40。推定ピッチ X=${gx.pitch.toFixed(1)}px / Y=${gy.pitch.toFixed(1)}px。`;
 }
-
-$('convert').onclick=()=>analyze(false);
-$('relearn').onclick=()=>analyze(true);
-
-$('width').onchange=()=>{
- $('dimensions').textContent=$('width').value+' × 40';
-};
-
-$('threshold').oninput=()=>{
- $('tv').textContent=$('threshold').value;
-};
-$('reflection').oninput=()=>{
- $('rv').textContent=$('reflection').value;
-};
 
 // 表示
 function render(){
- result.width=W*5;
- result.height=H*5;
-
- rc.fillStyle='#080b10';
- rc.fillRect(0,0,result.width,result.height);
-
- const mode=$('mode').value;
-
+ const scale=8;
+ result.width=W*scale;result.height=H*scale;
+ rc.fillStyle='#080b10';rc.fillRect(0,0,result.width,result.height);
  for(let i=0;i<dots.length;i++){
   if(!dots[i])continue;
-
-  let c=rgb[i]||[255,255,255];
-
-  if(mode==='white')c=[255,255,255];
-  if(mode==='amber')c=[255,165,35];
-
+  let c=colors[i]||[255,255,255];
+  if($('mode').value==='white')c=[255,255,255];
+  if($('mode').value==='amber')c=[255,165,35];
   const x=i%W,y=Math.floor(i/W);
-
   rc.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;
-  rc.beginPath();
-  rc.arc(x*5+2.5,y*5+2.5,2,0,Math.PI*2);
-  rc.fill();
+  const r=+$('dotSize').value;
+  rc.beginPath();rc.arc(x*scale+scale/2,y*scale+scale/2,r,0,Math.PI*2);rc.fill();
  }
-
- // 編集用グリッド
- rc.strokeStyle='#ffffff22';
- rc.lineWidth=.5;
-
- for(let x=0;x<=W;x++){
-  rc.beginPath();
-  rc.moveTo(x*5,0);
-  rc.lineTo(x*5,H*5);
-  rc.stroke();
+ if(showGrid){
+  rc.strokeStyle='#4285f455';rc.lineWidth=.5;
+  for(let x=0;x<=W;x++){rc.beginPath();rc.moveTo(x*scale,0);rc.lineTo(x*scale,H*scale);rc.stroke();}
+  for(let y=0;y<=H;y++){rc.beginPath();rc.moveTo(0,y*scale);rc.lineTo(W*scale,y*scale);rc.stroke();}
  }
-
- for(let y=0;y<=H;y++){
-  rc.beginPath();
-  rc.moveTo(0,y*5);
-  rc.lineTo(W*5,y*5);
-  rc.stroke();
- }
-
  const n=dots.filter(Boolean).length;
-
- $('count').textContent=
-  `点灯 ${n} / 消灯 ${dots.length-n} / 全 ${dots.length}`;
+ $('count').textContent=`点灯 ${n} / 消灯 ${dots.length-n} / 合計 ${dots.length}`;
 }
 
 // ドット編集
 result.onclick=e=>{
  if(!dots.length)return;
-
  const r=result.getBoundingClientRect();
-
- const x=Math.floor(
-  (e.clientX-r.left)*result.width/r.width/5
- );
- const y=Math.floor(
-  (e.clientY-r.top)*result.height/r.height/5
- );
-
+ const x=Math.floor((e.clientX-r.left)*result.width/r.width/8);
+ const y=Math.floor((e.clientY-r.top)*result.height/r.height/8);
  if(x<0||x>=W||y<0||y>=H)return;
-
  const i=y*W+x;
-
- history.push({i,v:dots[i]});
- dots[i]=1-dots[i];
-
- render();
- $('learn').disabled=false;
+ history.push({i,v:dots[i]});dots[i]=1-dots[i];render();
 };
+$('undoEdit').onclick=()=>{const h=history.pop();if(!h)return;dots[h.i]=h.v;render();};
+$('allOn').onclick=()=>{history.push(...dots.map((v,i)=>({i,v})));dots.fill(1);render();};
+$('allOff').onclick=()=>{history.push(...dots.map((v,i)=>({i,v})));dots.fill(0);render();};
+$('invert').onclick=()=>{history.push(...dots.map((v,i)=>({i,v})));dots=dots.map(v=>1-v);render();};
+$('gridToggle').onclick=()=>{showGrid=!showGrid;$('gridToggle').textContent='格子表示 '+(showGrid?'ON':'OFF');render();};
 
-$('undoEdit').onclick=()=>{
- const h=history.pop();
- if(!h)return;
- dots[h.i]=h.v;
- render();
-};
-
-$('allOn').onclick=()=>{
- if(!dots.length)return;
- history.push(...dots.map((v,i)=>({i,v})));
- dots.fill(1);
- render();
-};
-
-$('allOff').onclick=()=>{
- if(!dots.length)return;
- history.push(...dots.map((v,i)=>({i,v})));
- dots.fill(0);
- render();
-};
-
-$('invert').onclick=()=>{
- if(!dots.length)return;
- history.push(...dots.map((v,i)=>({i,v})));
- dots=dots.map(v=>1-v);
- render();
-};
-
-// 学習：自動結果と手動修正後の結果を比較し、
-// 変更されたドットだけを教師データとして保存
+// 修正された点を教師データとして登録
 $('learn').onclick=()=>{
- if(!dots.length||!features.length)return;
-
+ if(!dots.length)return;
  let added=0;
-
  for(let i=0;i<dots.length;i++){
-  if(dots[i]===originalDots[i])continue;
-
-  const f=features[i];
-  const y=dots[i];
-
-  // 近い特徴量の既存サンプルは更新
-  let nearest=-1;
-  let best=Infinity;
-
+  if(dots[i]===original[i])continue;
+  const f=features[i],y=dots[i];
+  let nearest=-1,best=Infinity;
   for(let j=0;j<training.length;j++){
-   const t=training[j];
-   let d=0;
-   for(let k=0;k<f.length;k++){
-    d+=((f[k]-t.f[k])/([70,45,55,65,65,65][k]))**2;
-   }
-   if(d<best){best=d;nearest=j}
+   let d=0;for(let k=0;k<f.length;k++)d+=((f[k]-training[j].f[k])/([65,45,55,.6,65,65][k]))**2;
+   if(d<best){best=d;nearest=j;}
   }
-
   const item={f,y};
-
-  if(nearest>=0&&best<.04){
-   training[nearest]=item;
-  }else{
-   training.push(item);
-  }
-
+  if(nearest>=0&&best<.08)training[nearest]=item;
+  else training.push(item);
   added++;
  }
-
- if(training.length>12000){
-  training=training.slice(-12000);
- }
-
  saveTraining();
-
- $('learnStatus').textContent=
-  added
-  ? `${added}個の修正ドットを学習しました。次回の解析に反映できます。`
-  : '新しい修正がありません。まずドットをクリックして修正してください。';
+ $('learnStatus').textContent=added?`${added}個の修正を学習データに登録しました。`:'修正された点がありません。先にドットを修正してください。';
 };
-
 $('clearLearn').onclick=()=>{
  if(!confirm('学習データをすべて削除しますか？'))return;
- training=[];
- saveTraining();
- $('learnStatus').textContent='学習データを削除しました。';
+ training=[];saveTraining();$('learnStatus').textContent='学習データを削除しました。';
 };
 
-// 出力
+$('analyze').onclick=()=>analyze(false);
+$('reanalyze').onclick=()=>analyze(true);
+$('width').onchange=()=>{$('reanalyze').disabled=true;};
+$('mode').onchange=()=>{if(dots.length)render();};
+$('threshold').oninput=()=>{$('tv').textContent=$('threshold').value;};
+$('reflection').oninput=()=>{$('rv').textContent=$('reflection').value;};
+
+// 保存用画像を作成
 function exportCanvas(){
- const c=document.createElement('canvas');
- c.width=W;c.height=H;
-
- const cx=c.getContext('2d');
- const im=cx.createImageData(W,H);
- const mode=$('mode').value;
-
+ const c=document.createElement('canvas');c.width=W;c.height=H;
+ const cx=c.getContext('2d'),im=cx.createImageData(W,H);
  for(let i=0;i<dots.length;i++){
   let col=[0,0,0];
-
   if(dots[i]){
-   col=mode==='color'
-    ?(rgb[i]||[255,255,255])
-    :mode==='amber'
-     ?[255,165,35]
-     :[255,255,255];
+   col=$('mode').value==='color'?(colors[i]||[255,255,255]):
+    $('mode').value==='amber'?[255,165,35]:[255,255,255];
   }
-
-  const j=i*4;
-  im.data[j]=col[0];
-  im.data[j+1]=col[1];
-  im.data[j+2]=col[2];
-  im.data[j+3]=255;
+  const j=i*4;im.data[j]=col[0];im.data[j+1]=col[1];im.data[j+2]=col[2];im.data[j+3]=255;
  }
-
- cx.putImageData(im,0,0);
- return c;
+ cx.putImageData(im,0,0);return c;
 }
-
 function download(blob,ext){
- const a=document.createElement('a');
- const url=URL.createObjectURL(blob);
-
- a.href=url;
- a.download=`${filename}_${W}x40.${ext}`;
- a.click();
-
+ const a=document.createElement('a'),url=URL.createObjectURL(blob);
+ a.href=url;a.download=`${filename}_${W}x40.${ext}`;a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
-
- $('saveStatus').textContent=ext.toUpperCase()+'を保存しました。';
+ $('saveStatus').textContent=ext.toUpperCase()+'で保存しました。';
 }
+$('png').onclick=()=>exportCanvas().toBlob(b=>download(b,'png'),'image/png');
+$('jpg').onclick=()=>exportCanvas().toBlob(b=>download(b,'jpg'),'image/jpeg',1);
 
-$('png').onclick=()=>{
- if(!dots.length)return;
- exportCanvas().toBlob(b=>download(b,'png'),'image/png');
-};
-
-$('jpg').onclick=()=>{
- if(!dots.length)return;
- exportCanvas().toBlob(b=>download(b,'jpg'),'image/jpeg',1);
-};
-
-// BMP 24bit
+// BMP 24bit形式
 $('bmp').onclick=()=>{
- if(!dots.length)return;
-
- const c=exportCanvas();
- const data=c.getContext('2d').getImageData(0,0,W,H).data;
-
- const row=Math.ceil(W*3/4)*4;
- const size=row*H;
-
- const buffer=new ArrayBuffer(54+size);
- const v=new DataView(buffer);
- const b=new Uint8Array(buffer);
-
- v.setUint16(0,0x4d42,true);
- v.setUint32(2,54+size,true);
- v.setUint32(10,54,true);
- v.setUint32(14,40,true);
- v.setInt32(18,W,true);
- v.setInt32(22,H,true);
- v.setUint16(26,1,true);
- v.setUint16(28,24,true);
- v.setUint32(34,size,true);
-
- let p=54;
-
+ const c=exportCanvas(),data=c.getContext('2d').getImageData(0,0,W,H).data;
+ const row=Math.ceil(W*3/4)*4,size=row*H;
+ const buffer=new ArrayBuffer(54+size),v=new DataView(buffer),b=new Uint8Array(buffer);
+ v.setUint16(0,0x4d42,true);v.setUint32(2,54+size,true);
+ v.setUint32(10,54,true);v.setUint32(14,40,true);
+ v.setInt32(18,W,true);v.setInt32(22,H,true);
+ v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,size,true);
  for(let y=H-1;y>=0;y--){
-  const start=p;
-
+  let p=54+(H-1-y)*row;
   for(let x=0;x<W;x++){
    const i=(y*W+x)*4;
-   b[p++]=data[i+2];
-   b[p++]=data[i+1];
-   b[p++]=data[i];
+   b[p++]=data[i+2];b[p++]=data[i+1];b[p++]=data[i];
   }
-
-  p=start+row;
  }
-
  download(new Blob([buffer],{type:'image/bmp'}),'bmp');
 };
-
 })();
 </script>
 </body>
