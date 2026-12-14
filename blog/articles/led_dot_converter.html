@@ -1,187 +1,490 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>バスLEDドット読み取り・編集</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バスLED幕ドット変換</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121e30;--line:#2a3c54;--text:#e8eef7;--muted:#9aabc1;--accent:#38bdf8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Meiryo,"Segoe UI",sans-serif}
-header{background:#101827;border-bottom:1px solid var(--line);padding:23px 16px;text-align:center}h1{font-size:clamp(20px,4vw,27px);margin:0 0 7px}header p{margin:0;color:var(--muted);font-size:13px}
-main{max-width:1200px;margin:22px auto;padding:0 14px 40px;display:grid;grid-template-columns:minmax(300px,.9fr) minmax(360px,1.1fr);gap:16px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.wide{grid-column:1/-1}
-h2{font-size:16px;margin:0 0 13px}.sub{font-size:12px;color:var(--muted);line-height:1.65}
-.drop{display:block;border:1px dashed #58708d;border-radius:10px;padding:20px;text-align:center;background:#0b1727;cursor:pointer}.drop strong{display:block;margin-bottom:5px}.drop span{font-size:11px;color:var(--muted)}.drag{border-color:var(--accent);background:#10283a}input[type=file]{display:none}
-.sourceWrap{margin-top:12px;background:#05080d;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:420px}
-#sourceCanvas{display:block;max-width:100%;height:auto;cursor:crosshair;touch-action:pan-y}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.field{min-width:0}.field.full{grid-column:1/-1}
-label{display:flex;justify-content:space-between;font-size:12px;color:#d2deeb;margin-bottom:6px;gap:8px}output{color:var(--accent)}
-select,input[type=number]{width:100%;background:#0b1524;color:var(--text);border:1px solid #34465e;border-radius:7px;padding:9px}
-input[type=range]{width:100%;accent-color:var(--accent)}
-button{border:0;border-radius:8px;padding:10px 13px;font-weight:700;cursor:pointer;background:#24364d;color:var(--text)}button.primary{background:var(--accent);color:#062033}button:disabled{opacity:.4;cursor:not-allowed}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row button{flex:1}
-.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#d2deeb}.check input{accent-color:var(--accent)}
-.status{min-height:20px;color:#7dd3fc;font-size:12px;margin-top:10px}
-.previewShell{overflow:auto;background:#05080d;border:1px solid #34465e;border-radius:9px;padding:12px}
-#dotCanvas{display:block;max-width:100%;height:auto;image-rendering:pixelated;cursor:crosshair;margin:auto}
-.previewMeta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;margin:8px 0}
-.stats{font-size:12px;color:#d6e4f4;margin-top:10px}
-.note{font-size:11px;color:var(--muted);line-height:1.7}
-@media(max-width:800px){main{grid-template-columns:1fr}.wide{grid-column:auto}}
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:#e5edf7;
+ font-family:Meiryo,sans-serif;padding:20px
+}
+main{max-width:1100px;margin:auto}
+h1{font-size:24px}
+section{
+ background:#19283b;padding:18px;border-radius:12px;
+ margin-bottom:16px
+}
+button,select,input{
+ padding:9px;border-radius:6px;border:1px solid #52647a;
+ background:#263a53;color:white;margin:4px
+}
+button{cursor:pointer}
+button.primary{background:#0284c7}
+canvas{max-width:100%;height:auto;display:block}
+.viewer{overflow:auto;background:#050505;padding:8px;margin-top:10px}
+#result{image-rendering:pixelated}
+label{font-size:13px}
 </style>
 </head>
 <body>
-<header><h1>バス前面LED幕 ドット読み取り・編集</h1><p>写真のLEDを1点ずつ判定して、40 × 168 / 192ドットに変換</p></header>
 <main>
-<section class="panel">
-<h2>① LED幕の写真を読み込む</h2>
-<label class="drop" id="drop"><strong>画像を選択・ドラッグ＆ドロップ</strong><span>LEDの粒が見分けられる、なるべく正面から撮った写真を使用してください</span></label>
-<input id="file" type="file" accept="image/*">
-<div class="sourceWrap"><canvas id="sourceCanvas"></canvas></div>
-<p class="sub">写真上をドラッグして、LED表示部分だけを四角く囲んでください。囲んだ範囲を出力ドット数に対応させます。</p>
-<div class="controls">
- <div class="field"><label for="width">出力サイズ（横）</label><select id="width"><option value="168">168ドット</option><option value="192" selected>192ドット</option></select></div>
- <div class="field"><label for="height">出力サイズ（縦）</label><select id="height" disabled><option value="40" selected>40ドット</option></select></div>
- <div class="field"><label for="method">判定方法</label><select id="method"><option value="bright">明るさで判定</option><option value="contrast">背景との差で判定</option></select></div>
- <div class="field"><label for="polarity">点灯ドット</label><select id="polarity"><option value="bright">明るい点を点灯</option><option value="dark">暗い点を点灯</option></select></div>
- <div class="field full"><label for="threshold">点灯判定しきい値 <output id="thresholdOut">100</output></label><input id="threshold" type="range" min="0" max="255" value="100"></div>
- <div class="field full"><label for="sensitivity">ドット内の点灯割合 <output id="sensitivityOut">18%</output></label><input id="sensitivity" type="range" min="1" max="90" value="18"></div>
- <div class="field full"><label class="check"><input type="checkbox" id="invert"> 出力を反転（点灯と消灯を逆にする）</label></div>
+<h1>バス前面LED幕 ドット変換ツール</h1>
+
+<section>
+<h3>1. 写真を読み込む</h3>
+<input type="file" id="file" accept="image/*">
+<p>LED表示部分の四隅を順番にクリックしてください。</p>
+<p>①左上 → ②右上 → ③右下 → ④左下</p>
+<div class="viewer">
+<canvas id="photo"></canvas>
 </div>
-<div class="row"><button class="primary" id="analyze" disabled>範囲をドット解析</button><button id="resetCrop">範囲をリセット</button></div>
-<div class="status" id="sourceStatus">画像を読み込んでください。</div>
-<p class="note">※自動判定では、出力の各1マスに対応する写真領域を調べ、明るい（または暗い）画素の割合から点灯・消灯を決めます。撮影角度や反射により誤判定する場合は、範囲やしきい値を調整してください。</p>
+<button id="undo">最後の点を戻す</button>
+<button id="clear">四隅をクリア</button>
+<p id="status">写真を選択してください。</p>
 </section>
-<section class="panel">
-<h2>② 1ドットずつ確認・修正</h2>
-<div class="previewMeta"><span>拡大ドット表示（クリックでON/OFF）</span><span id="dimensions">192 × 40</span></div>
-<div class="previewShell"><canvas id="dotCanvas" width="960" height="200"></canvas></div>
-<div class="stats" id="stats">点灯：0　消灯：0</div>
-<div class="row">
-<button id="allOn">全点灯</button><button id="allOff">全消灯</button><button id="invertDots">全ドット反転</button>
-</div>
-<div class="row">
-<button class="primary" id="png" disabled>PNG保存</button><button id="bmp" disabled>BMP保存</button><button id="jpg" disabled>JPEG保存</button>
-</div>
-<div class="status" id="editStatus">解析後、拡大表示のドットをクリックして修正できます。</div>
-<p class="note">保存画像は正確に横168または192ピクセル×縦40ピクセルです。点灯を白、消灯を黒で出力します。格子線は確認用で、保存画像には入りません。</p>
+
+<section>
+<h3>2. 変換設定</h3>
+<label>出力サイズ</label>
+<select id="width">
+<option value="168">168 × 40</option>
+<option value="192" selected>192 × 40</option>
+</select>
+
+<label>色</label>
+<select id="color">
+<option value="full">フルカラー</option>
+<option value="white">白色</option>
+<option value="amber">オレンジ</option>
+</select>
+
+<p>明るさのしきい値</p>
+<input id="threshold" type="range" min="5" max="240" value="65">
+<span id="thresholdValue">65</span>
+
+<p>反射除去の強さ</p>
+<input id="reflection" type="range" min="0" max="100" value="25">
+<span id="reflectionValue">25</span>
+
+<p>
+<label><input id="glare" type="checkbox" checked>
+広い反射を抑制する</label>
+</p>
+
+<button class="primary" id="convert">ドット解析開始</button>
 </section>
-<section class="panel wide">
-<h2>③ 読み取りのコツ</h2>
-<p class="sub">写真内のLEDの粒が、出力の1ドットと1対1になるように範囲を囲むのがポイントです。表示部分の外枠ではなく、実際にLEDが並んでいる範囲を選択してください。写真に台形歪みがある場合や、LEDの粒がぼけて隣同士がつながっている場合は正確に読み取れないことがあります。</p>
+
+<section>
+<h3>3. ドット確認・編集</h3>
+<p>各ドットをクリックすると点灯・消灯を切り替えられます。</p>
+<div class="viewer">
+<canvas id="result"></canvas>
+</div>
+<p id="count">解析前</p>
+<button id="allOn">全点灯</button>
+<button id="allOff">全消灯</button>
+<button id="reverse">反転</button>
+</section>
+
+<section>
+<h3>4. 保存</h3>
+<button id="png" class="primary">PNG保存</button>
+<button id="bmp" class="primary">BMP保存</button>
+<button id="jpg" class="primary">JPEG保存</button>
 </section>
 </main>
+
 <script>
-(()=>{
-const H=40,$=id=>document.getElementById(id);
-const src=$('sourceCanvas'),sctx=src.getContext('2d',{willReadFrequently:true});
-const out=$('dotCanvas'),octx=out.getContext('2d');
-let img=null, crop=null, dragStart=null, dots=[], outW=192, filename='bus_led';
-function status(t){$('sourceStatus').textContent=t}
-function editStatus(t){$('editStatus').textContent=t}
-function load(file){
- if(!file||!file.type.startsWith('image/')){status('画像ファイルを選択してください。');return}
- const url=URL.createObjectURL(file),im=new Image();
- im.onload=()=>{img=im;filename=file.name.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]/g,'_');src.width=im.naturalWidth;src.height=im.naturalHeight;sctx.drawImage(im,0,0);crop={x:0,y:0,w:src.width,h:src.height};drawSource();$('analyze').disabled=false;status(`読み込み完了：${src.width} × ${src.height} px。LED部分をドラッグで囲んでください。`);};
- im.onerror=()=>status('画像を読み込めませんでした。');im.src=url;
-}
-$('file').addEventListener('change',e=>load(e.target.files[0]));
-$('drop').addEventListener('click',()=>$('file').click());
-['dragenter','dragover'].forEach(n=>$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.add('drag')}));
-['dragleave','drop'].forEach(n=>$('drop').addEventListener(n,e=>{e.preventDefault();$('drop').classList.remove('drag')}));
-$('drop').addEventListener('drop',e=>load(e.dataTransfer.files[0]));
-function point(e){
- const r=src.getBoundingClientRect();
- return {x:Math.max(0,Math.min(src.width,(e.clientX-r.left)*src.width/r.width)),y:Math.max(0,Math.min(src.height,(e.clientY-r.top)*src.height/r.height))};
-}
-src.addEventListener('pointerdown',e=>{if(!img)return;src.setPointerCapture(e.pointerId);dragStart=point(e);crop={x:dragStart.x,y:dragStart.y,w:0,h:0};drawSource()});
-src.addEventListener('pointermove',e=>{if(!dragStart)return;const p=point(e);crop={x:Math.min(p.x,dragStart.x),y:Math.min(p.y,dragStart.y),w:Math.abs(p.x-dragStart.x),h:Math.abs(p.y-dragStart.y)};drawSource()});
-src.addEventListener('pointerup',()=>{if(dragStart){dragStart=null;if(crop.w<5||crop.h<5)crop={x:0,y:0,w:src.width,h:src.height};drawSource();status(`選択範囲：${Math.round(crop.w)} × ${Math.round(crop.h)} px`)}});
-function drawSource(){
- if(!img)return;sctx.clearRect(0,0,src.width,src.height);sctx.drawImage(img,0,0);
- if(crop){sctx.save();sctx.fillStyle='rgba(0,0,0,.52)';sctx.fillRect(0,0,src.width,src.height);sctx.clearRect(crop.x,crop.y,crop.w,crop.h);sctx.drawImage(img,crop.x,crop.y,crop.w,crop.h,crop.x,crop.y,crop.w,crop.h);sctx.strokeStyle='#38bdf8';sctx.lineWidth=Math.max(2,src.width/500);sctx.strokeRect(crop.x,crop.y,crop.w,crop.h);sctx.restore()}
-}
-$('resetCrop').onclick=()=>{if(!img)return;crop={x:0,y:0,w:src.width,h:src.height};drawSource();status('選択範囲を画像全体に戻しました。')};
-$('width').onchange=()=>{outW=Number($('width').value);$('dimensions').textContent=`${outW} × 40`;if(img)analyze()};
-$('threshold').oninput=()=>{$('thresholdOut').value=$('threshold').value};
-$('sensitivity').oninput=()=>{$('sensitivityOut').value=$('sensitivity').value+'%'};
-['method','polarity','invert','threshold','sensitivity'].forEach(id=>$(id).addEventListener('change',()=>{if(img)analyze()}));
-$('threshold').addEventListener('change',()=>{if(img)analyze()});
-$('sensitivity').addEventListener('change',()=>{if(img)analyze()});
-$('analyze').onclick=analyze;
-function analyze(){
- if(!img||!crop||crop.w<2||crop.h<2)return;
- outW=Number($('width').value);
- const temp=document.createElement('canvas');
- temp.width=Math.max(1,Math.ceil(crop.w));temp.height=Math.max(1,Math.ceil(crop.h));
- const tctx=temp.getContext('2d',{willReadFrequently:true});
- tctx.drawImage(img,crop.x,crop.y,crop.w,crop.h,0,0,temp.width,temp.height);
- const data=tctx.getImageData(0,0,temp.width,temp.height).data;
- const threshold=Number($('threshold').value),ratio=Number($('sensitivity').value)/100;
- const method=$('method').value,polarity=$('polarity').value,flip=$('invert').checked;
- // 写真の元解像度から、出力1ドットに対応する領域を直接サンプリング
- dots=new Array(outW*H).fill(0);
- for(let y=0;y<H;y++)for(let x=0;x<outW;x++){
-   let samples=0,hit=0,sum=0,min=255,max=0;
-   const cellW=temp.width/outW,cellH=temp.height/H;
-   // 各セル内の4×4点を元写真から読み取り、点灯画素の割合を判定
-   for(let sy=0;sy<4;sy++)for(let sx=0;sx<4;sx++){
-     const px=Math.min(temp.width-1,Math.max(0,Math.floor((x+(sx+.5)/4)*cellW)));
-     const py=Math.min(temp.height-1,Math.max(0,Math.floor((y+(sy+.5)/4)*cellH)));
-     const i=(py*temp.width+px)*4;
-     const lum=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];
-     sum+=lum;min=Math.min(min,lum);max=Math.max(max,lum);samples++;
-     if(polarity==='bright'?lum>=threshold:lum<=threshold)hit++;
-   }
-   let on;
-   if(method==='contrast'){
-     const avg=sum/samples;
-     on=polarity==='bright'?(avg-min)>=threshold/3:(max-avg)>=threshold/3;
-   }else on=(hit/samples)>=ratio;
-   if(flip)on=!on;
-   dots[y*outW+x]=on?1:0;
- }
- render();$('png').disabled=$('bmp').disabled=$('jpg').disabled=false;
- status(`解析完了：${outW*H}個のドットを判定しました。`);editStatus('ドットをクリックすると、その1点だけ点灯・消灯を切り替えられます。');
-}
-function render(){
- out.width=outW*5;out.height=H*5;
- // ドットの丸い見た目で表示。内部データは1px/ドット。
- octx.fillStyle='#050505';octx.fillRect(0,0,out.width,out.height);
- for(let y=0;y<H;y++)for(let x=0;x<outW;x++){
-  const on=dots[y*outW+x];const px=x*5,py=y*5;
-  octx.fillStyle=on?'#ffb52e':'#171717';
-  octx.beginPath();octx.arc(px+2.5,py+2.5,on?1.9:1.35,0,Math.PI*2);octx.fill();
- }
- // 1ドット境界
- octx.strokeStyle='rgba(255,255,255,.13)';octx.lineWidth=.45;
- for(let x=0;x<=outW;x++){octx.beginPath();octx.moveTo(x*5,0);octx.lineTo(x*5,H*5);octx.stroke()}
- for(let y=0;y<=H;y++){octx.beginPath();octx.moveTo(0,y*5);octx.lineTo(outW*5,y*5);octx.stroke()}
- const count=dots.reduce((a,b)=>a+b,0);$('stats').textContent=`点灯：${count}　消灯：${dots.length-count}　合計：${dots.length}ドット`;
-}
-out.addEventListener('click',e=>{
- if(!dots.length)return;const r=out.getBoundingClientRect();
- const x=Math.floor((e.clientX-r.left)*out.width/r.width/5),y=Math.floor((e.clientY-r.top)*out.height/r.height/5);
- if(x>=0&&x<outW&&y>=0&&y<H){dots[y*outW+x]=dots[y*outW+x]?0:1;render();editStatus(`座標 ${x+1}, ${y+1} のドットを変更しました。`)}
-});
-function pixelCanvas(){
- const c=document.createElement('canvas');c.width=outW;c.height=H;const cx=c.getContext('2d'),im=cx.createImageData(outW,H);
- for(let i=0;i<dots.length;i++){const v=dots[i]?255:0,j=i*4;im.data[j]=v;im.data[j+1]=v;im.data[j+2]=v;im.data[j+3]=255}
- cx.putImageData(im,0,0);return c;
-}
-function download(blob,ext){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=`${filename}_${outW}x40.${ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);editStatus(`${outW} × 40 px の${ext.toUpperCase()}を保存しました。`)}
-$('png').onclick=()=>pixelCanvas().toBlob(b=>download(b,'png'),'image/png');
-$('jpg').onclick=()=>pixelCanvas().toBlob(b=>download(b,'jpg'),'image/jpeg',1);
-$('bmp').onclick=()=>{
- const c=pixelCanvas(),d=c.getContext('2d').getImageData(0,0,outW,H).data,row=Math.ceil(outW*3/4)*4,size=row*H,buf=new ArrayBuffer(54+size),v=new DataView(buf),b=new Uint8Array(buf);
- v.setUint16(0,0x4d42,true);v.setUint32(2,54+size,true);v.setUint32(10,54,true);v.setUint32(14,40,true);v.setInt32(18,outW,true);v.setInt32(22,H,true);v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,size,true);
- let p=54;for(let y=H-1;y>=0;y--){const start=p;for(let x=0;x<outW;x++){const i=(y*outW+x)*4;b[p++]=d[i+2];b[p++]=d[i+1];b[p++]=d[i]}p=start+row}
- download(new Blob([buf],{type:'image/bmp'}),'bmp');
+const $=id=>document.getElementById(id);
+const photo=$("photo");
+const pc=photo.getContext("2d",{willReadFrequently:true});
+const result=$("result");
+const rc=result.getContext("2d");
+
+const raw=document.createElement("canvas");
+const rawc=raw.getContext("2d",{willReadFrequently:true});
+
+let image=null;
+let corners=[];
+let W=192,H=40;
+let dots=[];
+let rgb=[];
+let filename="bus_led";
+
+// 画像読み込み
+$("file").onchange=e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ filename=f.name.replace(/\.[^.]+$/,"");
+ const im=new Image();
+ im.onload=()=>{
+  image=im;
+  photo.width=raw.width=im.naturalWidth;
+  photo.height=raw.height=im.naturalHeight;
+  rawc.drawImage(im,0,0);
+  corners=[];
+  drawPhoto();
+  $("status").textContent="四隅を指定してください。";
+ };
+ im.src=URL.createObjectURL(f);
 };
-$('allOn').onclick=()=>{if(!dots.length)return;dots.fill(1);render()};
-$('allOff').onclick=()=>{if(!dots.length)return;dots.fill(0);render()};
-$('invertDots').onclick=()=>{if(!dots.length)return;dots=dots.map(v=>1-v);render()};
-})();
+
+// 写真表示
+function drawPhoto(){
+ if(!image)return;
+ pc.clearRect(0,0,photo.width,photo.height);
+ pc.drawImage(raw,0,0);
+
+ corners.forEach((p,i)=>{
+  pc.fillStyle="red";
+  pc.beginPath();
+  pc.arc(p.x,p.y,8,0,Math.PI*2);
+  pc.fill();
+  pc.fillStyle="white";
+  pc.font="18px sans-serif";
+  pc.fillText(i+1,p.x+10,p.y);
+ });
+
+ if(corners.length>1){
+  pc.strokeStyle="#00ffff";
+  pc.lineWidth=3;
+  pc.beginPath();
+  pc.moveTo(corners[0].x,corners[0].y);
+  corners.slice(1).forEach(p=>pc.lineTo(p.x,p.y));
+  if(corners.length===4)pc.closePath();
+  pc.stroke();
+ }
+}
+
+// 四隅の指定・ドラッグ修正
+let dragging=-1;
+photo.addEventListener("pointerdown",e=>{
+ if(!image)return;
+ const r=photo.getBoundingClientRect();
+ const p={
+  x:(e.clientX-r.left)*photo.width/r.width,
+  y:(e.clientY-r.top)*photo.height/r.height
+ };
+
+ let nearest=-1,dist=Infinity;
+ corners.forEach((q,i)=>{
+  const d=Math.hypot(q.x-p.x,q.y-p.y);
+  if(d<20&&d<dist){nearest=i;dist=d}
+ });
+
+ if(nearest>=0){
+  dragging=nearest;
+  photo.setPointerCapture(e.pointerId);
+ }else if(corners.length<4){
+  corners.push(p);
+  drawPhoto();
+  $("status").textContent=`四隅 ${corners.length}/4`;
+ }
+});
+
+photo.addEventListener("pointermove",e=>{
+ if(dragging<0)return;
+ const r=photo.getBoundingClientRect();
+ corners[dragging]={
+  x:(e.clientX-r.left)*photo.width/r.width,
+  y:(e.clientY-r.top)*photo.height/r.height
+ };
+ drawPhoto();
+});
+
+photo.addEventListener("pointerup",()=>dragging=-1);
+
+$("undo").onclick=()=>{
+ corners.pop();
+ drawPhoto();
+};
+$("clear").onclick=()=>{
+ corners=[];
+ drawPhoto();
+};
+
+// 透視変換行列
+function homography(src,dst){
+ let A=[];
+ for(let i=0;i<4;i++){
+  let x=dst[i].x,y=dst[i].y;
+  let u=src[i].x,v=src[i].y;
+  A.push([x,y,1,0,0,0,-u*x,-u*y,u]);
+  A.push([0,0,0,x,y,1,-v*x,-v*y,v]);
+ }
+ for(let i=0;i<8;i++){
+  let m=i;
+  for(let j=i+1;j<8;j++)
+   if(Math.abs(A[j][i])>Math.abs(A[m][i]))m=j;
+  [A[i],A[m]]=[A[m],A[i]];
+  let d=A[i][i];
+  if(Math.abs(d)<1e-10)return null;
+  for(let k=i;k<9;k++)A[i][k]/=d;
+  for(let j=0;j<8;j++){
+   if(j===i)continue;
+   let f=A[j][i];
+   for(let k=i;k<9;k++)A[j][k]-=f*A[i][k];
+  }
+ }
+ return A.map(r=>r[8]);
+}
+
+function project(h,x,y){
+ let d=h[6]*x+h[7]*y+1;
+ return {
+  x:(h[0]*x+h[1]*y+h[2])/d,
+  y:(h[3]*x+h[4]*y+h[5])/d
+ };
+}
+
+function sample(data,x,y){
+ x=Math.max(0,Math.min(raw.width-1,x));
+ y=Math.max(0,Math.min(raw.height-1,y));
+
+ let x0=Math.floor(x),y0=Math.floor(y);
+ let x1=Math.min(raw.width-1,x0+1);
+ let y1=Math.min(raw.height-1,y0+1);
+ let fx=x-x0,fy=y-y0;
+ let c=[];
+
+ for(let k=0;k<3;k++){
+  let a=data[(y0*raw.width+x0)*4+k]*(1-fx)
+       +data[(y0*raw.width+x1)*4+k]*fx;
+  let b=data[(y1*raw.width+x0)*4+k]*(1-fx)
+       +data[(y1*raw.width+x1)*4+k]*fx;
+  c[k]=a*(1-fy)+b*fy;
+ }
+ return c;
+}
+
+// ドット解析
+function convert(){
+ if(corners.length!==4){
+  alert("四隅を4点指定してください");
+  return;
+ }
+
+ W=Number($("width").value);
+ const dst=[
+  {x:0,y:0},{x:W,y:0},
+  {x:W,y:H},{x:0,y:H}
+ ];
+
+ const h=homography(corners,dst);
+ if(!h){alert("四隅を確認してください");return}
+
+ const data=rawc.getImageData(
+  0,0,raw.width,raw.height
+ ).data;
+
+ const threshold=Number($("threshold").value);
+ const refl=Number($("reflection").value);
+ const useGlare=$("glare").checked;
+
+ dots=new Array(W*H).fill(0);
+ rgb=new Array(W*H);
+
+ for(let y=0;y<H;y++){
+  for(let x=0;x<W;x++){
+
+   let samples=[];
+   for(let sy=0;sy<5;sy++){
+    for(let sx=0;sx<5;sx++){
+     const p=project(
+      h,x+(sx+.5)/5,y+(sy+.5)/5
+     );
+     const c=sample(data,p.x,p.y);
+     const lum=.2126*c[0]+.7152*c[1]+.0722*c[2];
+     samples.push({c,lum});
+    }
+   }
+
+   samples.sort((a,b)=>a.lum-b.lum);
+
+   const median=samples[12].lum;
+   const brightest=samples[24];
+   const average=samples.reduce((a,b)=>a+b.lum,0)/25;
+
+   let on=brightest.lum>=threshold;
+
+   // 広い反射光を抑える補助判定
+   if(useGlare&&refl>0){
+    const diff=brightest.lum-median;
+    if(diff<refl*.55 && average<threshold+refl)
+     on=false;
+   }
+
+   const i=y*W+x;
+   dots[i]=on?1:0;
+   rgb[i]=brightest.c.map(v=>Math.round(v));
+  }
+ }
+
+ render();
+ $("status").textContent="解析完了";
+}
+
+// 拡大表示
+function render(){
+ result.width=W*5;
+ result.height=H*5;
+
+ rc.fillStyle="#050505";
+ rc.fillRect(0,0,result.width,result.height);
+
+ const mode=$("color").value;
+
+ for(let i=0;i<dots.length;i++){
+  if(!dots[i])continue;
+
+  let c=rgb[i]||[255,255,255];
+  if(mode==="white")c=[255,255,255];
+  if(mode==="amber")c=[255,165,35];
+
+  const x=i%W,y=Math.floor(i/W);
+  rc.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;
+  rc.beginPath();
+  rc.arc(x*5+2.5,y*5+2.5,2,0,Math.PI*2);
+  rc.fill();
+ }
+
+ rc.strokeStyle="rgba(255,255,255,.16)";
+ rc.lineWidth=.5;
+ for(let x=0;x<=W;x++){
+  rc.beginPath();
+  rc.moveTo(x*5,0);
+  rc.lineTo(x*5,H*5);
+  rc.stroke();
+ }
+ for(let y=0;y<=H;y++){
+  rc.beginPath();
+  rc.moveTo(0,y*5);
+  rc.lineTo(W*5,y*5);
+  rc.stroke();
+ }
+
+ const n=dots.reduce((a,b)=>a+b,0);
+ $("count").textContent=`点灯 ${n} / 消灯 ${dots.length-n}`;
+}
+
+// 個別ドット編集
+result.onclick=e=>{
+ if(!dots.length)return;
+ const r=result.getBoundingClientRect();
+ const x=Math.floor((e.clientX-r.left)*result.width/r.width/5);
+ const y=Math.floor((e.clientY-r.top)*result.height/r.height/5);
+ if(x<0||x>=W||y<0||y>=H)return;
+ const i=y*W+x;
+ dots[i]=1-dots[i];
+ if(dots[i]&&!rgb[i])rgb[i]=[255,255,255];
+ render();
+};
+
+$("convert").onclick=convert;
+
+$("threshold").oninput=()=>{
+ $("thresholdValue").textContent=$("threshold").value;
+};
+$("reflection").oninput=()=>{
+ $("reflectionValue").textContent=$("reflection").value;
+};
+
+$("allOn").onclick=()=>{
+ if(!dots.length)return;
+ dots.fill(1);
+ rgb=rgb.map(c=>c||[255,255,255]);
+ render();
+};
+$("allOff").onclick=()=>{
+ if(!dots.length)return;
+ dots.fill(0);
+ render();
+};
+$("reverse").onclick=()=>{
+ if(!dots.length)return;
+ dots=dots.map(v=>1-v);
+ render();
+};
+
+// 保存用の正確なドット画像
+function exportImage(){
+ const c=document.createElement("canvas");
+ c.width=W;c.height=H;
+ const ctx=c.getContext("2d");
+ const im=ctx.createImageData(W,H);
+ const mode=$("color").value;
+
+ for(let i=0;i<dots.length;i++){
+  let col=[0,0,0];
+  if(dots[i]){
+   col=mode==="full"?(rgb[i]||[255,255,255]):
+       mode==="amber"?[255,165,35]:[255,255,255];
+  }
+  let j=i*4;
+  im.data[j]=col[0];
+  im.data[j+1]=col[1];
+  im.data[j+2]=col[2];
+  im.data[j+3]=255;
+ }
+ ctx.putImageData(im,0,0);
+ return c;
+}
+
+function save(blob,ext){
+ const a=document.createElement("a");
+ const u=URL.createObjectURL(blob);
+ a.href=u;
+ a.download=`${filename}_${W}x40.${ext}`;
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+
+$("png").onclick=()=>{
+ if(!dots.length)return;
+ exportImage().toBlob(b=>save(b,"png"),"image/png");
+};
+$("jpg").onclick=()=>{
+ if(!dots.length)return;
+ exportImage().toBlob(b=>save(b,"jpg"),"image/jpeg",1);
+};
+
+// BMP 24bit
+$("bmp").onclick=()=>{
+ if(!dots.length)return;
+ const c=exportImage();
+ const data=c.getContext("2d").getImageData(0,0,W,H).data;
+ const row=Math.ceil(W*3/4)*4;
+ const size=row*H;
+ const buffer=new ArrayBuffer(54+size);
+ const v=new DataView(buffer);
+ const b=new Uint8Array(buffer);
+
+ v.setUint16(0,0x4d42,true);
+ v.setUint32(2,54+size,true);
+ v.setUint32(10,54,true);
+ v.setUint32(14,40,true);
+ v.setInt32(18,W,true);
+ v.setInt32(22,H,true);
+ v.setUint16(26,1,true);
+ v.setUint16(28,24,true);
+ v.setUint32(34,size,true);
+
+ let p=54;
+ for(let y=H-1;y>=0;y--){
+  const start=p;
+  for(let x=0;x<W;x++){
+   const i=(y*W+x)*4;
+   b[p++]=data[i+2];
+   b[p++]=data[i+1];
+   b[p++]=data[i];
+  }
+  p=start+row;
+ }
+ save(new Blob([buffer],{type:"image/bmp"}),"bmp");
+};
 </script>
-</body></html>
+</body>
+</html>
