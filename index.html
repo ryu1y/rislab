@@ -1,132 +1,399 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="RISLAB - ">
-  <title>バスロケ置き場 </title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin:0; font-family:"Meiryo","Segoe UI",sans-serif; background:#101827; color:#f1f5f9; line-height:1.7; }
-    a { color:inherit; text-decoration:none; }
-    header { min-height:76px; padding:16px 7%; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #293548; }
-    .logo { font-size:1.6rem; font-weight:800; letter-spacing:2px; }
-    .logo span { color:#38bdf8; }
-    .header-label { font-size:.85rem; color:#94a3b8; }
-    .hero { max-width:1100px; margin:auto; padding:75px 7% 55px; }
-    .eyebrow { color:#38bdf8; letter-spacing:3px; font-size:.8rem; font-weight:bold; }
-    h1 { font-size:clamp(2.3rem,6vw,4.2rem); line-height:1.25; margin:20px 0; }
-    .hero p { color:#a9b8cc; max-width:620px; }
-    main { max-width:1100px; margin:auto; padding:0 7% 85px; }
-    .section-heading { margin:38px 0 25px; }
-    .section-heading h2 { margin-bottom:4px; font-size:1.6rem; }
-    .section-heading p { margin-top:0; color:#94a3b8; }
-    .projects { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; }
-    .card { display:flex; flex-direction:column; min-height:235px; padding:26px; border:1px solid #334155; border-radius:16px; background:#192538; transition:transform .2s,border-color .2s; }
-    a.card:hover { transform:translateY(-5px); border-color:#38bdf8; }
-    .icon { font-size:2.5rem; }
-    .card h3 { margin:14px 0 8px; font-size:1.15rem; }
-    .card p { margin:0; color:#a9b8cc; font-size:.92rem; }
-    .link { margin-top:auto; padding-top:20px; color:#38bdf8; font-weight:bold; }
-    .blog-feature { display:grid; grid-template-columns:1.2fr 1fr; gap:22px; }
-    .blog-intro { background:linear-gradient(135deg,#192538,#1b3048); border:1px solid #334155; border-radius:16px; padding:28px; }
-    .blog-intro h3 { margin:10px 0; font-size:1.4rem; }
-    .blog-intro p { color:#a9b8cc; }
-    .blog-list { display:grid; gap:12px; }
-    .blog-item { display:block; padding:18px 20px; border:1px solid #334155; border-radius:12px; background:#192538; }
-    .blog-item:hover { border-color:#38bdf8; }
-    .meta { color:#38bdf8; font-size:.78rem; }
-    .blog-item h3 { margin:5px 0; font-size:1rem; }
-    .blog-item p { margin:0; color:#a9b8cc; font-size:.88rem; }
-    footer { padding:25px; border-top:1px solid #293548; text-align:center; color:#94a3b8; font-size:.85rem; }
-    @media(max-width:700px) { .blog-feature { grid-template-columns:1fr; } .hero { padding-top:50px; } .card { min-height:210px; } }
-  </style>
-</head>
-<body>
-  <header>
-    <a class="logo" href="./">バスロケ置き場</a>
-    <div class="header-label">Personal Projects</div>
-  </header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="バスロケ置き場 - Personal Projects">
+<title>バスロケ置き場</title>
 
-  <section class="hero">
-    <div class="eyebrow">－－－</div>
-    <h1>準備中</h1>
-    <p>このサイトのURLは共有しないようにお願いします。</p>
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --blue: #4285f4;
+  --blue-light: #e8f0fe;
+  --text: #202124;
+  --sub: #5f6368;
+  --border: #dadce0;
+  --bg: #ffffff;
+  --card: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: "Meiryo", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Header */
+header {
+  height: 72px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f1f3f4;
+  background: #fff;
+}
+
+.logo {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.header-label {
+  color: var(--sub);
+  font-size: .85rem;
+}
+
+/* Hero */
+.hero {
+  max-width: 1100px;
+  margin: auto;
+  padding: 90px 7% 65px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 500;
+  letter-spacing: -2px;
+  margin: 15px 0;
+}
+
+.hero p {
+  color: var(--sub);
+  font-size: .95rem;
+  max-width: 620px;
+  margin: auto;
+}
+
+/* Main */
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 7% 90px;
+}
+
+/* Section */
+.section-heading {
+  margin: 35px 0 22px;
+}
+
+.section-heading h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--sub);
+  font-size: .9rem;
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 245px;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  transition: .2s ease;
+}
+
+a.card:hover {
+  border-color: #b6cdf8;
+  box-shadow: 0 4px 18px rgba(60,64,67,.12);
+  transform: translateY(-3px);
+}
+
+.icon {
+  font-size: 2.5rem;
+}
+
+.bus-company-icons {
+  height: 65px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bus-company-icons img {
+  max-width: 65px;
+  max-height: 48px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.card h3 {
+  margin: 16px 0 7px;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.card p {
+  margin: 0;
+  color: var(--sub);
+  font-size: .9rem;
+}
+
+.link {
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--blue);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+/* Blog */
+.blog-feature {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 20px;
+}
+
+.blog-intro {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  background: #f8fafd;
+}
+
+.blog-intro h3 {
+  font-size: 1.35rem;
+  margin: 10px 0;
+}
+
+.blog-intro p {
+  color: var(--sub);
+  font-size: .9rem;
+}
+
+.blog-list {
+  display: grid;
+  gap: 12px;
+}
+
+.blog-item {
+  display: block;
+  padding: 19px 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  transition: .2s;
+}
+
+.blog-item:hover {
+  border-color: #b6cdf8;
+  background: #f8fafd;
+  box-shadow: 0 2px 10px rgba(60,64,67,.08);
+}
+
+.meta {
+  color: var(--blue);
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.blog-item h3 {
+  margin: 5px 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.blog-item p {
+  margin: 0;
+  color: var(--sub);
+  font-size: .85rem;
+}
+
+/* Footer */
+footer {
+  padding: 25px;
+  border-top: 1px solid #f1f3f4;
+  text-align: center;
+  color: var(--sub);
+  font-size: .82rem;
+}
+
+footer p {
+  margin: 3px;
+}
+
+/* Mobile */
+@media(max-width:700px) {
+  header {
+    padding: 0 5%;
+    height: 65px;
+  }
+
+  .hero {
+    padding: 65px 6% 45px;
+  }
+
+  main {
+    padding: 0 5% 65px;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    min-height: 215px;
+  }
+
+  .blog-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-intro {
+    padding: 23px;
+  }
+
+  .section-heading {
+    margin-top: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="./">バスロケ<span>置き場</span></a>
+  <div class="header-label">Personal Projects</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">BUS LOCATION PROJECTS</div>
+  <h1>準備中</h1>
+  <p>このサイトのURLは共有しないようにお願いします。</p>
+</section>
+
+<main>
+
+  <div class="section-heading">
+    <h2>お知らせ</h2>
+    <p>12/7　12月7日分の運用履歴を公開しました。</p>
+  </div>
+
+  <div class="projects">
+
+    <a class="card" href="./yamanashi/">
+      <div class="icon bus-company-icons">
+        <img src="./yamanashi/img/alfa_l10.png" alt="山梨交通">
+        <img src="./yamanashi/img/fuji_kv.png" alt="富士急バス">
+        <img src="./yamanashi/img/fuji_1291.png" alt="富士急バス静岡">
+      </div>
+      <h3>山梨地域バス位置情報</h3>
+      <p>山梨交通・富士急バス・富士急バス静岡</p>
+      <div class="link">開く →</div>
+    </a>
+
+    <!--
+    <a class="card" href="./matsumoto/">
+      <div class="icon">🍏</div>
+      <h3>松本地域バス位置情報</h3>
+      <p>ぐるっと松本、アルピコ交通。</p>
+      <div class="link">開く →</div>
+    </a>
+    -->
+
+    <a class="card" href="./nangokukotsu/">
+      <div class="icon bus-company-icons">
+        <img src="./nangokukotsu/img/bus/kakou_nishiko.png" alt="鹿児島交通">
+        <img src="./nangokukotsu/img/bus/nangoku_kv234.png" alt="南国交通">
+        <img src="./nangokukotsu/img/bus/city_nishiko.png" alt="鹿児島市営バス">
+        <img src="./nangokukotsu/img/bus/jr_default.png" alt="JR九州バス">
+      </div>
+      <h3>鹿児島市域バス位置情報</h3>
+      <p>鹿児島交通・南国交通・鹿児島市営バス・JR九州バス</p>
+      <div class="link">開く →</div>
+    </a>
+
+    <!--
+    <a class="card" href="./morioka/">
+      <div class="icon">🚌</div>
+      <h3>盛岡地域バスロケログデータ</h3>
+      <p>岩手県交通盛岡地区。</p>
+      <div class="link">準備中・開く →</div>
+    </a>
+    -->
+
+  </div>
+
+  <div class="section-heading">
+    <h2>運用記録・ブログ</h2>
+    <p>バスの車両運用や調査記録を掲載しています。</p>
+  </div>
+
+  <section class="blog-feature">
+
+    <div class="blog-intro">
+      <div class="icon">📊</div>
+      <h3>運用記録</h3>
+      <p>各地域のバス車両の運用状況や路線の変化を記録・分析しています。</p>
+      <a class="link" href="./blg/">記事一覧へ →</a>
+    </div>
+
+    <div class="blog-list">
+
+      <a class="blog-item" href="./blog/articles/県交通平日.html">
+        <div class="meta">運用記録</div>
+        <h3>岩手県交通盛岡地区車両運用8月10日（平日）</h3>
+        <p>開く →</p>
+      </a>
+
+      <a class="blog-item" href="./blog/articles/20261208車両運用.html">
+        <div class="meta">運用記録</div>
+        <h3>鹿児島地域車両運用12月8日（平日）</h3>
+        <p>開く →</p>
+      </a>
+
+    </div>
   </section>
 
-  <main>
-    <div class="section-heading">
-      <h2>－お知らせ－</h2>
-      <p>12/7　12月7日分の運用履歴を公開しました。</p>
-    </div>
-    <div class="projects">
-      <a class="card" href="./yamanashi/">
-        <div class="icon bus-company-icons">
-          <img src="./yamanashi/img/alfa_l10.png" alt="山梨交通">
-          <img src="./yamanashi/img/fuji_kv.png" alt="富士急バス">
-          <img src="./yamanashi/img/fuji_1291.png" alt="富士急バス静岡">
-        </div>
-        <h3>山梨地域バス位置情報</h3>
-        <p>山梨交通・富士急バス・富士急バス静岡</p>
-        <div class="link">開く →</div>
-      </a>
-      <!--
-      <a class="card" href="./matsumoto/">
-        <div class="icon">🍏</div>
-        <h3>松本地域バス位置情報</h3>
-        <p>ぐるっと松本、アルピコ交通。</p>
-        <div class="link">開く →</div>
-      </a>-->
-      <a class="card" href="./nangokukotsu/">
-        <div class="icon bus-company-icons">
-          <img src="./nangokukotsu/img/bus/kakou_nishiko.png" alt="鹿児島交通">
-          <img src="./nangokukotsu/img/bus/nangoku_kv234.png" alt="南国交通">
-          <img src="./nangokukotsu/img/bus/city_nishiko.png" alt="鹿児島市営バス">
-          <img src="./nangokukotsu/img/bus/jr_default.png" alt="JR九州バス">
-        </div>
-        <h3>鹿児島市域バス位置情報</h3>
-        <p>鹿児島交通・南国交通・鹿児島市営バス・JR九州バス</p>
-        <div class="link">開く →</div>
-      </a>
-      <!--
-      <a class="card" href="./morioka/">
-        <div class="icon">🚌</div>
-        <h3>盛岡地域バスロケログデータ</h3>
-        <p>岩手県交通盛岡地区。</p>
-        <div class="link">準備中・開く →</div>
-      </a>-->
-    </div>
+</main>
 
-    <div class="section-heading">
-      <h2>準備中</h2>
-      <p>－－－</p>
-    </div>
-    <section class="blog-feature">
-      <div class="blog-intro">
-        <div class="icon"></div>
-        <h3>準備中</h3>
-        <p>－－－</p>
-        <a class="link" href="./blg/">記事一覧へ →</a>
-      </div>
-      <div class="blog-list">
-        <a class="blog-item" href="./blog/articles/県交通平日.html">
-          <div class="meta"> 運用記録</div>
-          <h3>岩手県交通盛岡地区車両運用8月10日（平日）</h3>
-          <p>開く</p>
-        </a>
-        <a class="blog-item" href="./blog/articles/20261208車両運用.html">
-          <div class="meta">運用記録</div>
-          <h3>鹿児島地域車両運用12月8日（平日）</h3>
-          <p>開く</p>
-        </a>
-      </div>
-    </section>
-  </main>
+<footer>
+  <p>© RISLAB</p>
+  <p>Personal Projects</p>
+</footer>
 
-  <footer>
-    <p>© RISLAB</p>
-    <p>Personal </p>
-  </footer>
 </body>
 </html>
