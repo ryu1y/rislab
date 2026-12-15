@@ -1,39 +1,690 @@
-* { box-sizing: border-box; }
-:root { color-scheme: dark; --bg: #101827; --panel: #172235; --line: #2b3b52; --text: #e7eef8; --muted: #9fb0c7; --accent: #38bdf8; }
-body { margin: 0; font-family: Meiryo, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
-.topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px 20px; background:#0b1220; border-bottom:1px solid var(--line); }
-h1 { font-size:20px; margin:0 0 5px; }
-.topbar p { margin:0; color:var(--muted); font-size:12px; }
-button { border:0; border-radius:8px; padding:10px 14px; background:var(--accent); color:#062033; font-weight:700; cursor:pointer; }
-button:disabled { opacity:.55; cursor:wait; }
-button.secondary { background:#29384e; color:var(--text); }
-main { padding:12px; }
-.toolbar { display:flex; gap:8px; margin-bottom:10px; }
-input { min-width:0; flex:1; border:1px solid var(--line); border-radius:8px; padding:11px 12px; background:var(--panel); color:var(--text); }
-.route-tools { align-items:center; flex-wrap:wrap; margin-top:-2px; }
-.tool-help { color:var(--muted); font-size:12px; }
-.statusbar { display:flex; flex-wrap:wrap; gap:8px 18px; padding:10px 12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; font-size:12px; color:var(--muted); }
-.statusbar strong { color:var(--text); }
-#message { display:none; margin:10px 0; padding:10px 12px; border-radius:8px; background:#422c1a; color:#ffe0b5; font-size:13px; }
-#message.visible { display:block; }
-#map { width:100%; height:calc(100vh - 245px); min-height:380px; margin-top:10px; border-radius:10px; overflow:hidden; border:1px solid var(--line); }
-.legend { display:flex; flex-wrap:wrap; gap:12px 20px; padding:10px 4px 0; color:var(--muted); font-size:12px; }
-.line { display:inline-block; width:28px; vertical-align:middle; margin-right:6px; border-top:4px solid; }
-.line.future { border-color:#1677ff; }
-.line.past { border-color:#b9d8f5; }
-.note { color:var(--muted); font-size:12px; line-height:1.6; }
-.bus-marker-wrap { background:transparent; border:0; }
-.bus-marker { text-align:center; width:90px; transform:translateY(-2px); text-shadow:0 1px 3px white, 1px 0 3px white, -1px 0 3px white; }
-.bus-icon { font-size:20px; line-height:22px; }
-.bus-number { display:inline-block; max-width:90px; padding:2px 5px; background:#fff; border:1px solid #64748b; border-radius:5px; color:#102033; font-size:11px; font-weight:700; white-space:nowrap; }
-.popup-info { min-width:190px; line-height:1.7; font-size:13px; }
-.popup-title { font-size:15px; font-weight:800; padding-bottom:5px; margin-bottom:5px; border-bottom:1px solid #d5dce5; }
-@media (max-width:600px) {
- .topbar { padding:12px; } h1 { font-size:17px; } .topbar p { max-width:230px; }
- main { padding:8px; } .toolbar { flex-wrap:wrap; } .toolbar input { flex-basis:100%; }
- #map { height:calc(100vh - 280px); min-height:360px; }
+
+/* =====================================
+   Google Style - Bus Location System
+===================================== */
+
+* {
+  box-sizing: border-box;
 }
 
-.company-filter { display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; padding:10px 14px; margin:10px 0; background:#172337; border:1px solid #2b3b52; border-radius:10px; color:#e5edf7; }
-.company-filter label { display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
-.company-filter input { accent-color:#38bdf8; width:17px; height:17px; }
+:root {
+  color-scheme: light;
+
+  --bg: #f8fafd;
+  --white: #ffffff;
+  --text: #202124;
+  --muted: #5f6368;
+  --subtle: #80868b;
+  --line: #dadce0;
+
+  --blue: #4285f4;
+  --blue-hover: #1a73e8;
+  --blue-light: #e8f0fe;
+
+  --green: #188038;
+  --red: #d93025;
+
+  --shadow: 0 1px 3px rgba(60,64,67,.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Meiryo", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* =====================================
+   Header
+===================================== */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px max(20px, calc((100% - 1460px)/2));
+  background: var(--white);
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1460px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-brand {
+  min-width: 0;
+}
+
+.logo {
+  display: inline-block;
+  margin-bottom: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--blue);
+}
+
+.logo span {
+  color: var(--text);
+  margin-left: 4px;
+}
+
+h1 {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  letter-spacing: -.4px;
+}
+
+.topbar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.service-description {
+  max-width: 950px;
+  margin-top: 7px !important;
+  line-height: 1.7;
+  color: var(--subtle) !important;
+}
+
+.connection-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 8px 13px;
+  border-radius: 30px;
+  background: #f1f3f4;
+  font-size: 12px;
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9aa0a6;
+  flex-shrink: 0;
+}
+
+.status {
+  color: var(--muted);
+}
+
+/* =====================================
+   Main
+===================================== */
+
+.container,
+main {
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* =====================================
+   Panels
+===================================== */
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 19px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+
+.panel-heading {
+  margin-bottom: 15px;
+}
+
+.panel-heading h2,
+.map-heading h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.panel-heading p,
+.map-heading p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* =====================================
+   Company Selection
+===================================== */
+
+.company-list,
+.company-filter {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.company-option,
+.company-filter label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.company-option:hover,
+.company-filter label:hover {
+  background: #f8fafd;
+  border-color: #a8c7fa;
+}
+
+.company-option input,
+.company-filter input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* =====================================
+   Search
+===================================== */
+
+.search-area,
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-input-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 0 16px;
+  background: #fff;
+  transition: .2s;
+}
+
+.search-input-wrap:hover {
+  box-shadow: 0 1px 6px rgba(32,33,36,.18);
+}
+
+.search-input-wrap:focus-within {
+  border-color: var(--blue);
+  box-shadow: 0 1px 6px rgba(66,133,244,.2);
+}
+
+.search-icon {
+  color: var(--subtle);
+  font-size: 23px;
+  margin-right: 9px;
+}
+
+.search-area input,
+.toolbar input {
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.search-area input::placeholder,
+.toolbar input::placeholder {
+  color: #9aa0a6;
+}
+
+input {
+  accent-color: var(--blue);
+}
+
+.search-area button,
+.toolbar button,
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 20px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.search-area button:hover,
+.toolbar button:hover,
+button:hover {
+  background: var(--blue-hover);
+  box-shadow: 0 1px 3px rgba(60,64,67,.2);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.search-area .clear-button,
+button.secondary,
+.clear-button {
+  background: #f1f3f4;
+  color: var(--text);
+}
+
+.search-area .clear-button:hover,
+button.secondary:hover,
+.clear-button:hover {
+  background: #e8eaed;
+  box-shadow: none;
+}
+
+/* =====================================
+   Statistics
+===================================== */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-bottom: 14px;
+}
+
+.stat {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.stat-content {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.stat-value {
+  color: var(--blue);
+  font-size: 25px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-unit {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* =====================================
+   Map Control
+===================================== */
+
+.map-control-panel {
+  padding: 15px 19px;
+  margin-bottom: 10px;
+}
+
+.map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 17px;
+  border-radius: 25px;
+}
+
+.refresh-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* =====================================
+   Map
+===================================== */
+
+.map-panel {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+#map {
+  width: 100%;
+  height: min(68vh, 760px);
+  min-height: 420px;
+  background: #e8eaed;
+}
+
+/* =====================================
+   Message
+===================================== */
+
+#message {
+  display: none;
+  margin: 10px 0;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: #fce8e6;
+  color: #b3261e;
+  border: 1px solid #f5c6c2;
+  font-size: 13px;
+}
+
+#message.visible {
+  display: block;
+}
+
+/* =====================================
+   Statusbar / Route Tools
+===================================== */
+
+.statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 12px 15px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.statusbar strong {
+  color: var(--text);
+}
+
+.route-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.tool-help,
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   Bus Marker
+===================================== */
+
+.bus-marker-wrap {
+  background: transparent;
+  border: none;
+}
+
+.bus-marker {
+  width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translateY(-2px);
+  text-shadow:
+    0 1px 3px white,
+    1px 0 3px white,
+    -1px 0 3px white;
+}
+
+.bus-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  line-height: 22px;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.2));
+}
+
+.bus-icon img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.bus-fallback {
+  font-size: 32px;
+  line-height: 40px;
+}
+
+.bus-number {
+  display: inline-block;
+  max-width: 90px;
+  margin-top: -1px;
+  padding: 2px 6px;
+  background: #fff;
+  border: 1px solid #dadce0;
+  border-radius: 5px;
+  color: #202124;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(60,64,67,.25);
+}
+
+/* =====================================
+   Popup
+===================================== */
+
+.popup-info {
+  min-width: 190px;
+  color: #202124;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.popup-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a73e8;
+  border-bottom: 1px solid #dadce0;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+}
+
+/* Leaflet popup */
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+}
+
+.leaflet-popup-content {
+  margin: 13px 15px;
+}
+
+/* =====================================
+   Footer
+===================================== */
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 30px 10px 15px;
+}
+
+.footer p {
+  margin: 4px;
+}
+
+.footer-logo {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.copyright {
+  color: #9aa0a6;
+  margin-top: 12px !important;
+}
+
+/* =====================================
+   Responsive
+===================================== */
+
+@media (max-width: 800px) {
+  .topbar {
+    padding: 14px 16px;
+  }
+
+  .header-inner {
+    align-items: flex-start;
+  }
+
+  .company-list,
+  .company-filter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+
+  .topbar {
+    padding: 12px;
+  }
+
+  .header-inner {
+    gap: 8px;
+  }
+
+  h1 {
+    font-size: 17px;
+  }
+
+  .topbar p {
+    max-width: 260px;
+  }
+
+  .service-description {
+    font-size: 10px !important;
+  }
+
+  .connection-area {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .container,
+  main {
+    padding: 10px;
+  }
+
+  .panel {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .company-list,
+  .company-filter {
+    gap: 7px;
+  }
+
+  .company-option,
+  .company-filter label {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .search-area,
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .search-input-wrap {
+    flex-basis: 100%;
+  }
+
+  .search-area button {
+    flex: 1;
+  }
+
+  .stats {
+    gap: 7px;
+  }
+
+  .stat {
+    padding: 11px 9px;
+  }
+
+  .stat-value {
+    font-size: 19px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+
+  .map-heading h2 {
+    font-size: 14px;
+  }
+
+  .map-heading p {
+    font-size: 10px;
+  }
+
+  .refresh-button {
+    padding: 9px 13px;
+    white-space: nowrap;
+  }
+
+  #map {
+    height: 65vh;
+    min-height: 360px;
+  }
+
+  .map-panel {
+    border-radius: 10px;
+  }
+}
