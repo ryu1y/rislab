@@ -193,7 +193,7 @@
     "model": "ADG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000013329263": {
     "plateNo": "1608",
     "model": "LDG-RD00",
@@ -205,25 +205,25 @@
     "model": "LDG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000013959430": {
     "plateNo": "1610",
     "model": "LDG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000013175503": {
     "plateNo": "1611",
     "model": "LDG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000014167329": {
     "plateNo": "1406",
     "model": "LDG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000013204492": {
     "plateNo": "928",
     "model": "KC-HU2MMCA",
@@ -247,13 +247,13 @@
     "model": "ADG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000012716845": {
     "plateNo": "2388",
     "model": "2DG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000014732532": {
     "plateNo": "1247",
     "model": "KC-LV380N",
@@ -419,7 +419,7 @@
     "model": "2DG-RD00",
     "office":"",
     "fleetNo": "リムジン",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000014726884": {
     "plateNo": "1401",
     "model": "KC-MP317M",
@@ -608,7 +608,7 @@
     "model": "ADG-RD00",
     "office":"川内",
     "fleetNo": "せんだい号",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000013509467": {
     "plateNo": "2669",
     "model": "PKG-RA274KAN",
@@ -644,7 +644,7 @@
     "model": "ADG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000013578684": {
     "plateNo": "2241",
     "model": "PJ-MP35JM",
@@ -692,7 +692,7 @@
     "model": "PKG-RA274RBN改",
     "office":"リレー号",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_ra.png"
   },"00000013095536": {
     "plateNo": "1612",
     "model": "KC-LV380N",
@@ -710,13 +710,13 @@
     "model": "ADG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000014202984": {
     "plateNo": "2387",
     "model": "2DG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000014045320": {
     "plateNo": "930",
     "model": "KC-HU2MMCA",
@@ -890,13 +890,13 @@
     "model": "2DG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000012682939": {
     "plateNo": "2387",
     "model": "2DG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000011969545": {
     "plateNo": "2475",
     "model": "PJ-MS86JP",
@@ -938,7 +938,7 @@
     "model": "LDG-RD00",
     "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"00000014995275": {
     "plateNo": "2640",
     "model": "PKG-LV234L2",
@@ -969,12 +969,12 @@
     "office":"",
     "fleetNo": "西武バス",
     "image": "img/bus/kakou_7eseibu.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
-    "office":"",
+  },"00000013847769": {
+    "plateNo": "2390",
+    "model": "2DG-RD00",
+    "office":"リムジン",
     "fleetNo": "",
-    "image": "img/bus/kakou_.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"": {
     "plateNo": "",
     "model": "",
@@ -1703,11 +1703,12 @@
     "office":"",
     "fleetNo": "神奈川中央交通",
     "image": "img/bus/nangoku_lv234.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+  },"00000029111881": {
+    "plateNo": "2369",
+    "model": "PKG-LV234N2",
     "office":"",
-    "fleetNo": ""
+    "fleetNo": "新京成バス",
+    "image": "img/bus/nangoku_lv234.png"
   },"": {
     "plateNo": "",
     "model": "",
@@ -1822,7 +1823,7 @@
     "office":"",
     "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_mp38.png"
-  },"": {
+  },"00000019722144": {
     "plateNo": "1746",
     "model": "QKG-MP38FM",
     "office":"",
