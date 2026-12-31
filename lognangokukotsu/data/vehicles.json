@@ -975,12 +975,12 @@
     "office":"リムジン",
     "fleetNo": "",
     "image": "img/bus/kakou_hyundai.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
-    "office":"",
+  },"00000014296480": {
+    "plateNo": "2362",
+    "model": "2DG-RD00",
+    "office":"きりしま号",
     "fleetNo": "",
-    "image": "img/bus/kakou_.png"
+    "image": "img/bus/kakou_hyundai.png"
   },"": {
     "plateNo": "",
     "model": "",
@@ -1709,16 +1709,18 @@
     "office":"",
     "fleetNo": "新京成バス",
     "image": "img/bus/nangoku_lv234.png"
-  },"": {
-    "plateNo": "",
-    "model": "",
+  },"00000004117593": {
+    "plateNo": "232",
+    "model": "KK-LR233J1改",
     "office":"",
-    "fleetNo": ""
-  },"": {
-    "plateNo": "",
-    "model": "",
+    "fleetNo": "南国交通",
+    "image": "img/bus/nangoku_lv234.png"
+  },"00000004831826": {
+    "plateNo": "673",
+    "model": "PA-LR234J1改",
     "office":"",
-    "fleetNo": ""
+    "fleetNo": "南国交通",
+    "image": "img/bus/nangoku_lv234.png"
   },"": {
     "plateNo": "",
     "model": "",
@@ -2141,7 +2143,7 @@
     "office":"",
     "fleetNo": "鹿児島市交通局",
     "image": "img/bus/city_lv290.png"
-  },"": {
+  },"00000018501654": {
     "plateNo": "2073",
     "model": "2DG-LV290N2",
     "office":"",
